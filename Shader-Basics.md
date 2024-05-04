@@ -2,7 +2,7 @@
 
 * Listed here are the only three data types used by the shaders covered in this document. For a complete guide to shader data types see the official Unity documentation.
    * Texture2D
-      *This is, as you may have guessed, a texture (PNG file) that is read and altered by the shader. To define a Texture2D in XML, you use the file path to either a specific texture file or a folder containing your textures (this depends on what “graphicClass” you are using) starting with the first folder after the root folder named “Textures”. The “Textures” folder is where all textures must be placed for RimWorld and the game will automatically start looking there. Notice in the example below how this folder is omitted and the paths for each texture begin in a folder immediately inside the “Textures” folder called “Things”.
+      * This is, as you may have guessed, a texture (PNG file) that is read and altered by the shader. To define a Texture2D in XML, you use the file path to either a specific texture file or a folder containing your textures (this depends on what “graphicClass” you are using) starting with the first folder after the root folder named “Textures”. The “Textures” folder is where all textures must be placed for RimWorld and the game will automatically start looking there. Notice in the example below how this folder is omitted and the paths for each texture begin in a folder immediately inside the “Textures” folder called “Things”.
       * _MainTex is the texture defined for the texPath in cases where the field is used for all shaders outlined from here on.
    * Float
       * This is your standard number. It can be a whole number or a decimal.
