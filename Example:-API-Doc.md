@@ -5,37 +5,37 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 |  |  |
 | --- | --- |
 | gameConditionManager | \<T> GameConditionManager |
-| conditionCauser |
-| def |
-| uniqueID |
-| startTick |
-| suppressEndMessage |
-| duration |
-| permanent |
-| forceDisplayAsDuration |
-| cachedAffectedMaps |
-| cachedAffectedMapsForMaps |
-| quest |
-| psychicRitualDef |
-| tmpGameConditionManagers |
+| conditionCauser |  |
+| def |  |
+| uniqueID |  |
+| startTick |  |
+| suppressEndMessage |  |
+| duration |  |
+| permanent |  |
+| forceDisplayAsDuration |  |
+| cachedAffectedMaps |  |
+| cachedAffectedMapsForMaps |  |
+| quest |  |
+| psychicRitualDef |  |
+| tmpGameConditionManagers |  |
 
 
 ## Properties
 |  |  |
 | --- | --- |
-| Label |
-| LabelCap |
-| LetterText |
-| Expired |
-| ElectricityDisabled |
-| TicksPassed |
-| Description |
-| TransitionTicks |
-| TicksLeft |
-| Permanent |
-| Duration |
-| TooltipString |
-| AffectedMaps |
+| Label |  |
+| LabelCap |  |
+| LetterText |  |
+| Expired |  |
+| ElectricityDisabled |  |
+| TicksPassed |  |
+| Description |  |
+| TransitionTicks |  |
+| TicksLeft |  |
+| Permanent |  |
+| Duration |  |
+| TooltipString |  |
+| AffectedMaps |  |
 
 
 ## Inherited Members
