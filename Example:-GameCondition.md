@@ -58,7 +58,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | DoCellSteadyEffects() | void | `IntVec3`, `Map`  |
 | ForcedWeather() | WeatherDef |  |
 | PostMake() | void |  |
-| RandomizeSettings() | void | `float`, `Map`, `List\<Rule>`, `Dictionary\<string, string>`  |
+| RandomizeSettings() | void | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>`  |
 | CanApplyOnMap() | bool | `Map`  |
 | HiddenByOtherCondition() | bool | `Map`  |
 | GetUniqueLoadID() | string |  |
