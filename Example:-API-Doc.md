@@ -13,11 +13,11 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | duration | int |
 | permanent | bool |
 | forceDisplayAsDuration | bool |
-| cachedAffectedMaps | List<Map> |
-| cachedAffectedMapsForMaps | List<Map> |
+| cachedAffectedMaps | \List<Map> |
+| cachedAffectedMapsForMaps | \List<Map> |
 | quest | Quest |
 | psychicRitualDef | PsychicRitualDef |
-| tmpGameConditionManagers | List<GameConditionManager> |
+| tmpGameConditionManagers | \List<GameConditionManager> |
 
 
 ## Properties
