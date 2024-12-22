@@ -1,8 +1,6 @@
 Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
-
 ***
-
 
 # Fields
 | Name | Type | Description |
@@ -22,9 +20,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | `psychicRitualDef` | `PsychicRitualDef` | The `PsychicRitualDef` associated with this condition, if any. |
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
 
-
 ***
-
 
 # Properties
 | Name | Type | Description |
@@ -43,9 +39,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | TooltipString | `string` | A string providing detailed information about this condition, including its label, start time, duration, and description, formatted for tooltips. |
 | AffectedMaps | `List<Map>` | A list of all maps affected by this condition, including the owning map and any child maps. |
 
-
 ***
-
 
 # Members
 | Name | Return Type | Parameters |
@@ -71,7 +65,6 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | CanApplyOnMap() | `bool` | `Map` |
 | HiddenByOtherCondition() | `bool` | `Map` |
 | GetUniqueLoadID() | `string` |  |
-
 
 ***
 
