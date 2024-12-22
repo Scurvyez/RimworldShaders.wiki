@@ -1,7 +1,7 @@
 Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
-## Fields
+# Fields
 | Name | Type | Description |
 | --- | --- | --- |
 | `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling this condition. |
