@@ -1,4 +1,4 @@
-Class GameCondition inherits IExposable, ILoadReferenceable
+Class **GameCondition** inherits <code style="color : aquamarine">IExposable</code>, ILoadReferenceable
 
 # Fields
 gameConditionManager
