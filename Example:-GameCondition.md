@@ -39,26 +39,26 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Members
-| Name | Return Type | Parameters | Description |
-| --- | --- | --- | --- |
+| Name | Return Type | Parameters |
+| --- | --- | --- |
 | ExposeData() | `void` |  |
 | GameConditionTick() | `void` |  |
-| GameConditionDraw() | `void` | `Map`  |
+| GameConditionDraw() | `void` | `Map` |
 | Init() | `void` |  |
 | End() | `void` |  |
-| SkyGazeChanceFactor() | `float` | `Map`  |
-| SkyGazeJoyGainFactor() | `float` | `Map`  |
+| SkyGazeChanceFactor() | `float` | `Map` |
+| SkyGazeJoyGainFactor() | `float` | `Map` |
 | TemperatureOffset() | `float` |  |
-| SkyTargetLerpFactor() | `float` | `Map`  |
+| SkyTargetLerpFactor() | `float` | `Map` |
 | SkyTarget() | `SkyTarget`? | `Map`  |
-| AnimalDensityFactor() | `float` | `Map`  |
-| PlantDensityFactor() | `float` | `Map`  |
-| AllowEnjoyableOutsideNow() | `bool` | `Map`  |
-| SkyOverlays() | `List<SkyOverlay>` | `Map`  |
-| DoCellSteadyEffects() | `void` | `IntVec3`, `Map`  |
+| AnimalDensityFactor() | `float` | `Map` |
+| PlantDensityFactor() | `float` | `Map` |
+| AllowEnjoyableOutsideNow() | `bool` | `Map` |
+| SkyOverlays() | `List<SkyOverlay>` | `Map` |
+| DoCellSteadyEffects() | `void` | `IntVec3`, `Map` |
 | ForcedWeather() | `WeatherDef` |  |
 | PostMake() | `void` |  |
-| RandomizeSettings() | `void` | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>`  |
-| CanApplyOnMap() | `bool` | `Map`  |
-| HiddenByOtherCondition() | `bool` | `Map`  |
+| RandomizeSettings() | `void` | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>` |
+| CanApplyOnMap() | `bool` | `Map` |
+| HiddenByOtherCondition() | `bool` | `Map` |
 | GetUniqueLoadID() | `string` |  |
