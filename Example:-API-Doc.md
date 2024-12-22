@@ -2,6 +2,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Fields
+| --- |
 | gameConditionManager |
 | conditionCauser |
 | def |
@@ -19,6 +20,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Properties
+| --- |
 | Label |
 | LabelCap |
 | LetterText |
@@ -35,6 +37,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Inherited Members
+| --- |
 | ExposeData |
 | GameConditionTick |
 | GameConditionDraw |
@@ -56,6 +59,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Members
+| --- |
 | CanApplyOnMap |
 | HiddenByOtherCondition |
 | GetUniqueLoadID |
