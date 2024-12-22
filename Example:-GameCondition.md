@@ -1,6 +1,9 @@
 Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
+***
+
+
 # Fields
 | Name | Type | Description |
 | --- | --- | --- |
@@ -20,7 +23,10 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
 
 
-## Properties
+***
+
+
+# Properties
 | Name | Type | Description |
 | --- | --- | --- |
 | Label | `string` | The label of this condition. |
@@ -38,7 +44,10 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | AffectedMaps | `List<Map>` | A list of all maps affected by this condition, including the owning map and any child maps. |
 
 
-## Members
+***
+
+
+# Members
 | Name | Return Type | Parameters |
 | --- | --- | --- |
 | ExposeData() | `void` |  |
@@ -62,3 +71,48 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | CanApplyOnMap() | `bool` | `Map` |
 | HiddenByOtherCondition() | `bool` | `Map` |
 | GetUniqueLoadID() | `string` |  |
+
+
+***
+
+## ExposeData()
+
+## GameConditionTick()
+
+## GameConditionDraw()
+
+## Init()
+
+## End()
+
+## SkyGazeChanceFactor()
+
+## SkyGazeJoyGainFactor()
+
+## TemperatureOffset()
+
+## SkyTargetLerpFactor()
+
+## SkyTarget()
+
+## AnimalDensityFactor()
+
+## PlantDensityFactor()
+
+## AllowEnjoyableOutsideNow()
+
+## SkyOverlays()
+
+## DoCellSteadyEffects()
+
+## ForcedWeather()
+
+## PostMake()
+
+## RandomizeSettings()
+
+## CanApplyOnMap()
+
+## HiddenByOtherCondition()
+
+## GetUniqueLoadID()
