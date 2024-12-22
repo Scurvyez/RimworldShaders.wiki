@@ -39,7 +39,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Members
-| Name | Return Type | Parameters |
+| **Name** | **Return Type** | **Parameters** |
 | --- | --- | --- |
 | ExposeData() | `void` |  |
 | GameConditionTick() | `void` |  |
