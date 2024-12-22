@@ -41,24 +41,24 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ## Members
 | Name | Return Type | Description |
 | --- | --- | --- |
-| ExposeData | void | 
-| GameConditionTick | void | 
-| GameConditionDraw | void | 
-| Init | void | 
-| End | void | 
-| SkyGazeChanceFactor | float | 
-| SkyGazeJoyGainFactor | float | 
-| TemperatureOffset | float | 
-| SkyTargetLerpFactor | float | 
-| SkyTarget | SkyTarget? | 
-| AnimalDensityFactor | float | 
-| PlantDensityFactor | float | 
-| AllowEnjoyableOutsideNow | bool | 
-| SkyOverlays | List<SkyOverlay> | 
-| DoCellSteadyEffects | void | 
-| ForcedWeather | WeatherDef | 
-| PostMake | void | 
-| RandomizeSettings | void | 
-| CanApplyOnMap | bool | 
-| HiddenByOtherCondition | bool | 
-| GetUniqueLoadID | string | 
+| ExposeData() | void | 
+| GameConditionTick() | void | 
+| GameConditionDraw() | void | 
+| Init() | void | 
+| End() | void | 
+| SkyGazeChanceFactor() | float | 
+| SkyGazeJoyGainFactor() | float | 
+| TemperatureOffset() | float | 
+| SkyTargetLerpFactor() | float | 
+| SkyTarget() | SkyTarget? | 
+| AnimalDensityFactor() | float | 
+| PlantDensityFactor() | float | 
+| AllowEnjoyableOutsideNow() | bool | 
+| SkyOverlays() | List<SkyOverlay> | 
+| DoCellSteadyEffects() | void | 
+| ForcedWeather() | WeatherDef | 
+| PostMake() | void | 
+| RandomizeSettings() | void | 
+| CanApplyOnMap() | bool | 
+| HiddenByOtherCondition() | bool | 
+| GetUniqueLoadID() | string | 
