@@ -69,63 +69,83 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## ExposeData()
-
+* Handles serialization and deserialization of the game condition’s data.
 ***
+
 ## GameConditionTick()
-
+* Called once per game tick.
 ***
-## GameConditionDraw()
 
+## GameConditionDraw(Map map)
+* Called once per frame.
 ***
+
 ## Init()
-
+* Initializes this condition after it is created or loaded.
 ***
+
 ## End()
+* Ends this condition, removing it from the active conditions list and optionally displaying an end message.
+***
+
+## SkyGazeChanceFactor(Map map)
 
 ***
-## SkyGazeChanceFactor()
+
+## SkyGazeJoyGainFactor(Map map)
 
 ***
-## SkyGazeJoyGainFactor()
 
-***
 ## TemperatureOffset()
 
 ***
-## SkyTargetLerpFactor()
+
+## SkyTargetLerpFactor(Map map)
 
 ***
-## SkyTarget()
+
+## SkyTarget(Map map)
 
 ***
-## AnimalDensityFactor()
+
+## AnimalDensityFactor(Map map)
 
 ***
-## PlantDensityFactor()
+
+## PlantDensityFactor(Map map)
 
 ***
-## AllowEnjoyableOutsideNow()
+
+## AllowEnjoyableOutsideNow(Map map)
 
 ***
-## SkyOverlays()
+
+## SkyOverlays(Map map)
 
 ***
-## DoCellSteadyEffects()
+
+## DoCellSteadyEffects(IntVec3 c, Map map)
 
 ***
+
 ## ForcedWeather()
 
 ***
+
 ## PostMake()
 
 ***
-## RandomizeSettings()
+
+## RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 
 ***
-## CanApplyOnMap()
+
+## CanApplyOnMap(Map map)
 
 ***
+
 ## HiddenByOtherCondition()
 
 ***
+
 ## GetUniqueLoadID()
