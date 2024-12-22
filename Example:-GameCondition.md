@@ -39,8 +39,8 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Members
-| Name | Return Type | Description |
-| --- | --- | --- |
+| Name | Return Type | Parameters | Description |
+| --- | --- | --- | --- |
 | ExposeData() | void | 
 | GameConditionTick() | void | 
 | GameConditionDraw() | void | 
