@@ -21,21 +21,21 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Properties
-|  |  |
+| name | Type |
 | --- | --- |
-| Label |  |
-| LabelCap |  |
-| LetterText |  |
-| Expired |  |
-| ElectricityDisabled |  |
-| TicksPassed |  |
-| Description |  |
-| TransitionTicks |  |
-| TicksLeft |  |
-| Permanent |  |
-| Duration |  |
-| TooltipString |  |
-| AffectedMaps |  |
+| Label | string |
+| LabelCap | string |
+| LetterText | string |
+| Expired | bool |
+| ElectricityDisabled | bool |
+| TicksPassed | int |
+| Description | string |
+| TransitionTicks | int |
+| TicksLeft | int |
+| Permanent | bool |
+| Duration | int |
+| TooltipString | string |
+| AffectedMaps | List\<Map> |
 
 
 ## Inherited Members
