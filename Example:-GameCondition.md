@@ -77,42 +77,62 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ## ExposeData()
 
+***
 ## GameConditionTick()
 
+***
 ## GameConditionDraw()
 
+***
 ## Init()
 
+***
 ## End()
 
+***
 ## SkyGazeChanceFactor()
 
+***
 ## SkyGazeJoyGainFactor()
 
+***
 ## TemperatureOffset()
 
+***
 ## SkyTargetLerpFactor()
 
+***
 ## SkyTarget()
 
+***
 ## AnimalDensityFactor()
 
+***
 ## PlantDensityFactor()
 
+***
 ## AllowEnjoyableOutsideNow()
 
+***
 ## SkyOverlays()
 
+***
 ## DoCellSteadyEffects()
 
+***
 ## ForcedWeather()
 
+***
 ## PostMake()
 
+***
 ## RandomizeSettings()
 
+***
 ## CanApplyOnMap()
 
+***
 ## HiddenByOtherCondition()
 
+***
 ## GetUniqueLoadID()
