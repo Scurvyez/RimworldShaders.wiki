@@ -4,20 +4,20 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ## Fields
 |  |  |
 | --- | --- |
-| gameConditionManager | \<T> GameConditionManager |
-| conditionCauser |  |
-| def |  |
-| uniqueID |  |
-| startTick |  |
-| suppressEndMessage |  |
-| duration |  |
-| permanent |  |
-| forceDisplayAsDuration |  |
-| cachedAffectedMaps |  |
-| cachedAffectedMapsForMaps |  |
-| quest |  |
-| psychicRitualDef |  |
-| tmpGameConditionManagers |  |
+| gameConditionManager | GameConditionManager |
+| conditionCauser | Thing |
+| def | GameConditionDef |
+| uniqueID | int |
+| startTick | int |
+| suppressEndMessage | bool |
+| duration | int |
+| permanent | bool |
+| forceDisplayAsDuration | bool |
+| cachedAffectedMaps | List<Map> |
+| cachedAffectedMapsForMaps | List<Map> |
+| quest | Quest |
+| psychicRitualDef | PsychicRitualDef |
+| tmpGameConditionManagers | List<GameConditionManager> |
 
 
 ## Properties
