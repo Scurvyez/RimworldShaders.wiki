@@ -1,4 +1,4 @@
-Class **GameCondition** inherits $${\color{lightgreen}IExposable}$$, ILoadReferenceable
+Class **GameCondition** inherits ${\color{lightgreen}IExposable}$, ILoadReferenceable
 
 
 # Fields
