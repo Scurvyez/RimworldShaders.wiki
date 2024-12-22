@@ -1,7 +1,7 @@
 Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
-# Fields
+## Fields
 gameConditionManager
 conditionCauser
 def
@@ -34,7 +34,7 @@ TooltipString
 AffectedMaps
 
 
-### Inherited Members
+## Inherited Members
 ExposeData
 GameConditionTick
 GameConditionDraw
@@ -55,7 +55,7 @@ PostMake
 RandomizeSettings
 
 
-### Members
+## Members
 CanApplyOnMap
 HiddenByOtherCondition
 GetUniqueLoadID
