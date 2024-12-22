@@ -21,6 +21,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Properties
+|  |  |
 | --- | --- |
 | Label |
 | LabelCap |
@@ -38,6 +39,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Inherited Members
+|  |  |
 | --- | --- |
 | ExposeData |
 | GameConditionTick |
@@ -60,6 +62,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Members
+|  |  |
 | --- | --- |
 | CanApplyOnMap |
 | HiddenByOtherCondition |
