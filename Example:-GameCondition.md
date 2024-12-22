@@ -38,32 +38,27 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | AffectedMaps | List\<Map> | A list of all maps affected by this condition, including the owning map and any child maps. |
 
 
-## Inherited Members
+## Members
 | Name | Return Type | Description |
 | --- | --- | --- |
-| ExposeData |
-| GameConditionTick |
-| GameConditionDraw |
-| Init |
-| End |
-| SkyGazeChanceFactor |
-| SkyGazeJoyGainFactor |
-| TemperatureOffset |
-| SkyTargetLerpFactor |
-| SkyTarget |
-| AnimalDensityFactor |
-| PlantDensityFactor |
-| AllowEnjoyableOutsideNow |
-| SkyOverlays |
-| DoCellSteadyEffects |
-| ForcedWeather |
-| PostMake |
-| RandomizeSettings |
-
-
-## Members
-|  |  |
-| --- | --- |
-| CanApplyOnMap |
-| HiddenByOtherCondition |
-| GetUniqueLoadID |
+| ExposeData | void | 
+| GameConditionTick | void | 
+| GameConditionDraw | void | 
+| Init | void | 
+| End | void | 
+| SkyGazeChanceFactor | float | 
+| SkyGazeJoyGainFactor | float | 
+| TemperatureOffset | float | 
+| SkyTargetLerpFactor | float | 
+| SkyTarget | SkyTarget? | 
+| AnimalDensityFactor | float | 
+| PlantDensityFactor | float | 
+| AllowEnjoyableOutsideNow | bool | 
+| SkyOverlays | List<SkyOverlay> | 
+| DoCellSteadyEffects | void | 
+| ForcedWeather | WeatherDef | 
+| PostMake | void | 
+| RandomizeSettings | void | 
+| CanApplyOnMap | bool | 
+| HiddenByOtherCondition | bool | 
+| GetUniqueLoadID | string | 
