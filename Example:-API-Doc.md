@@ -4,7 +4,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ## Fields
 |  |  |
 | --- | --- |
-| gameConditionManager | <T> GameConditionManager |
+| gameConditionManager | \<T> GameConditionManager |
 | conditionCauser |
 | def |
 | uniqueID |
