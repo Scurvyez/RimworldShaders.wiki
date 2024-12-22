@@ -2,7 +2,8 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 ## Fields
-| 1 | 2 |
+|  |  |
+| --- | --- |
 | gameConditionManager |
 | conditionCauser |
 | def |
