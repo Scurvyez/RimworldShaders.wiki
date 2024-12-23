@@ -203,32 +203,6 @@ public virtual int TransitionTicks { get; }
 <br/>
 
 # [ Members ]
-## `CanApplyOnMap`
-```cs
-public bool CanApplyOnMap(Map map)
-```
-* Determines if the condition can be applied to a specific map.
-* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
-***
-
-## `GetUniqueLoadID`
-```cs
-public string GetUniqueLoadID()
-```
-* Generates a unique identifier for saving and loading this condition.
-* Returns: `string`, in the format `<TypeName>_<uniqueID>`
-***
-
-## `HiddenByOtherCondition`
-```cs
-public bool HiddenByOtherCondition(Map map)
-```
-* Checks if this condition is suppressed or hidden due to another active condition on the map.
-* Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
-<br/>
-<br/>
-
-# [ Members | virtual ]
 ## `AllowEnjoyableOutsideNow`
 ```cs
 public virtual bool AllowEnjoyableOutsideNow(Map map)
@@ -268,6 +242,14 @@ public override float AnimalDensityFactor(Map map)
   return 0.2f;
 }
 ```
+***
+
+## `CanApplyOnMap`
+```cs
+public bool CanApplyOnMap(Map map)
+```
+* Determines if the condition can be applied to a specific map.
+* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 ***
 
 ## `DoCellSteadyEffects`
@@ -414,6 +396,22 @@ public override void GameConditionTick()
   }
 }
 ```
+***
+
+## `GetUniqueLoadID`
+```cs
+public string GetUniqueLoadID()
+```
+* Generates a unique identifier for saving and loading this condition.
+* Returns: `string`, in the format `<TypeName>_<uniqueID>`
+***
+
+## `HiddenByOtherCondition`
+```cs
+public bool HiddenByOtherCondition(Map map)
+```
+* Checks if this condition is suppressed or hidden due to another active condition on the map.
+* Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 ***
 
 ## `Init`
