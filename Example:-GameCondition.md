@@ -30,6 +30,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | `AffectedMaps` | `List<Map>` | A list of all maps affected by the condition, including the owning map and any child maps. |
 | `Duration` | `int` | The duration of the condition in ticks. Logs an error if accessed for a permanent condition. |
 | `Permanent` | `bool` | Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire. |
+| `SingleMap` | `Map` | The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
 | `TicksPassed` | `int` |  The number of game ticks that have passed since the condition started. |
 | `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
 ***
