@@ -1,6 +1,7 @@
 > Inherits : **IExposable**, **ILoadReferenceable**
 <br/>
 <br/>
+
 # [ Fields ]
 ## `cachedAffectedMaps`
 ```cs
@@ -100,6 +101,7 @@ public int uniqueID = -1;
 * The condition's unique, numeric identifier.
 <br/>
 <br/>
+
 # [ Properties ]
 | Name | Type | Description |
 | --- | --- | --- |
@@ -111,6 +113,7 @@ public int uniqueID = -1;
 | `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
 <br/>
 <br/>
+
 # [ Properties | virtual ]
 | Name | Type | Description |
 | --- | --- | --- |
@@ -124,6 +127,7 @@ public int uniqueID = -1;
 | `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
 <br/>
 <br/>
+
 # [ Members ]
 ## `CanApplyOnMap`
 * Determines if the condition can be applied to a specific map.
@@ -140,6 +144,7 @@ public int uniqueID = -1;
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 <br/>
 <br/>
+
 # [ Members | virtual ]
 ## `AllowEnjoyableOutsideNow`
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
