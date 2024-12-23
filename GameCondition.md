@@ -103,23 +103,25 @@ public int uniqueID = -1;
 <br/>
 
 # [ Properties ]
-| Name | Type | Description |
-| --- | --- | --- |
-| `AffectedMaps` | `List<Map>` | A list of all maps affected by the condition, including the owning map and any child maps. |
-| `Duration` | `int` | The duration of the condition in ticks. Logs an error if accessed for a permanent condition. |
-| `Permanent` | `bool` | Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire. |
-| `SingleMap` | `Map` | The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
-| `TicksPassed` | `int` |  The number of game ticks that have passed since the condition started. |
-| `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
-<br/>
-<br/>
+## `AffectedMaps`
+```cs
+public List<Map> AffectedMaps
+```
+* A list of all maps affected by the condition, including the owning map and any child maps.
+***
 
-# [ Properties | virtual ]
 ## `Description`
 ```cs
 public virtual string Description
 ```
 * The description of the condition.
+***
+
+## `Duration`
+```cs
+public int Duration
+```
+* The duration of the condition in ticks. Logs an error if accessed for a permanent condition.
 ***
 
 ## `Label`
@@ -155,6 +157,34 @@ public virtual bool ElectricityDisabled
 public virtual bool Expired
 ```
 * Indicates whether the condition has expired based on the current game tick and its duration.
+***
+
+## `Permanent`
+```cs
+public bool Permanent
+```
+* Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire.
+***
+
+## `SingleMap`
+```cs
+protected Map SingleMap
+```
+* The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
+***
+
+## `TicksLeft`
+```cs
+public int TicksLeft
+```
+* The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition.
+***
+
+## `TicksPassed`
+```cs
+public int TicksPassed
+```
+* The number of game ticks that have passed since the condition started.
 ***
 
 ## `TooltipString`
