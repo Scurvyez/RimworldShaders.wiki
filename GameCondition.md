@@ -299,7 +299,7 @@ public virtual float AnimalDensityFactor(Map map)
 > Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
-* Returns a multiplier that affects the density of wild animals on the map.
+* Determines a multiplier that affects the density of wild animals on the map.
 
 ```cs
 /// <summary>
@@ -325,8 +325,8 @@ public bool CanApplyOnMap(Map map)
 ```cs
 public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 ```
-* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 * Returns: `void`
+* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 
 ```cs
 /// <summary>
@@ -524,7 +524,7 @@ public virtual float PlantDensityFactor(Map map)
 > Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
-* Returns a multiplier that affects the density of plants on the map.
+* Determines a multiplier that affects the density of plants on the map.
 
 ```cs
 /// <summary>
