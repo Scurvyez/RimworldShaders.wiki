@@ -124,6 +124,20 @@ public int Duration
 * The duration of the condition in ticks. Logs an error if accessed for a permanent condition.
 ***
 
+## `ElectricityDisabled`
+```cs
+public virtual bool ElectricityDisabled
+```
+* Indicates whether the condition disables electricity on the map.
+***
+
+## `Expired`
+```cs
+public virtual bool Expired
+```
+* Indicates whether the condition has expired based on the current game tick and its duration.
+***
+
 ## `Label`
 ```cs
 public virtual string Label
@@ -143,20 +157,6 @@ public virtual string LabelCap
 public virtual string LetterText
 ```
 * The text of the notification or letter associated with the condition.
-***
-
-## `ElectricityDisabled`
-```cs
-public virtual bool ElectricityDisabled
-```
-* Indicates whether the condition disables electricity on the map.
-***
-
-## `Expired`
-```cs
-public virtual bool Expired
-```
-* Indicates whether the condition has expired based on the current game tick and its duration.
 ***
 
 ## `Permanent`
