@@ -190,7 +190,7 @@ public override float SkyGazeJoyGainFactor(Map map)
 /// </summary>
 public override float TemperatureOffset()
 {
-  return GameConditionUtility.LerpInOutValue(this, TransitionTicks, 17f);
+  return GameConditionUtility.LerpInOutValue(this, TransitionTicks, 10f);
 }
 ```
 ***
@@ -201,11 +201,12 @@ public override float TemperatureOffset()
 
 ```csharp
 /// <summary>
-/// 
+/// Smoothly transition from the current SkyTarget to the one set by this instance. 
+/// Apply over the duration of TransitionTicks.
 /// </summary>
 public override float SkyTargetLerpFactor(Map map)
 {
-  
+  return GameConditionUtility.LerpInOutValue(this, TransitionTicks);
 }
 ```
 ***
@@ -215,9 +216,12 @@ public override float SkyTargetLerpFactor(Map map)
 * Returns: `null`
 
 ```csharp
+/// <summary>
+/// Set a custom sky effect with red and blue tones.
+/// </summary>
 public override SkyTarget? SkyTarget(Map map)
 {
-  
+  return new SkyTarget(0.7f, new SkyColorSet(Color.red, Color.blue, Color.black, 1f), 1f);
 }
 ```
 ***
@@ -228,11 +232,11 @@ public override SkyTarget? SkyTarget(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Reduce animal density by 80%.
 /// </summary>
 public override float AnimalDensityFactor(Map map)
 {
-  
+  return 0.2f;
 }
 ```
 ***
@@ -243,11 +247,11 @@ public override float AnimalDensityFactor(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Reduce plant density by 50%.
 /// </summary>
 public override float PlantDensityFactor(Map map)
 {
-  
+  return 0.5f;
 }
 ```
 ***
@@ -258,11 +262,16 @@ public override float PlantDensityFactor(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Don't allow enjoyable outside activities when it's raining.
 /// </summary>
 public override bool AllowEnjoyableOutsideNow(Map map)
 {
-  
+  if (map.weatherManager.curWeather == WeatherDefOf.Rain)
+  {
+    return false;
+  }
+
+  return true;
 }
 ```
 ***
@@ -273,11 +282,14 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Add a fog overlay to the sky.
 /// </summary>
 public override List<SkyOverlay> SkyOverlays(Map map)
 {
-  
+  return new List<SkyOverlay> 
+  { 
+    new WeatherOverlay_Fog() 
+  };
 }
 ```
 ***
