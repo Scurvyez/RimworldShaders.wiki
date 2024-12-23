@@ -42,6 +42,22 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 # [ Members ]
+## `CanApplyOnMap`
+* Determines if the condition can be applied to a specific map.
+* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
+***
+
+## `HiddenByOtherCondition`
+* Checks if this condition is suppressed or hidden due to another active condition on the map.
+* Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
+***
+
+## `GetUniqueLoadID`
+* Generates a unique identifier for saving and loading this condition.
+* Returns: `string`, in the format `<TypeName>_<uniqueID>`
+***
+
+# [ Members | virtual ]
 ## `ExposeData`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
