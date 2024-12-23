@@ -2,7 +2,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-# Fields
+# [ Fields ]
 | Name | Type | Description |
 | --- | --- | --- |
 | `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling the condition. |
@@ -22,7 +22,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-# Properties
+# [ Properties ]
 | Name | Type | Description |
 | --- | --- | --- |
 | `Label` | `string` | The label of the condition. |
@@ -41,6 +41,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
+# [ Members ]
 ## `ExposeData`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
