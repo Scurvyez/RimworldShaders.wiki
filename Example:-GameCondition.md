@@ -48,21 +48,26 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// Save a new temperature offset value which may change across save states.
+/// </summary>
 public override void ExposeData()
 {
   base.ExposeData();
-  // save a new temperature offset value which may change across save states
   Scribe_Values.Look(ref mapTemperatureOffset, "mapTemperatureOffset", 0f);
 }
 ```
 ***
 
 ## `GameConditionTick`
-* Called once per game tick.
+* Called once per game tick while condition is active.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// Deal 1 burn damage to all pawns every 2,000 ticks.
+/// </summary>
 public override void GameConditionTick()
 {
   if (Find.TickManager.TicksGame % 2000 != 0) return;
@@ -72,7 +77,6 @@ public override void GameConditionTick()
     {
       if (!pawn.Dead && pawn.Spawned)
       {
-        // deal 1 burn damage to all pawns every 2,000 ticks
         pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f));
       }
     }
@@ -82,14 +86,16 @@ public override void GameConditionTick()
 ***
 
 ## `GameConditionDraw`
-* Called once per frame.
+* Called once per frame while condition is active.
 * Use to render custom overlays or effects on the map.
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// Draw highlights around all cells with a specific terrain type.
+/// </summary>
 public override void GameConditionDraw(Map map)
 {
-  // find all cells with shallow water
   TerrainDef desiredTerrain = TerrainDefOf.WaterShallow;
   List<IntVec3> cellsToHighlight = new List<IntVec3>();
 
@@ -101,7 +107,6 @@ public override void GameConditionDraw(Map map)
     }
   }
 
-  // highlight the selected cells
   if (cellsToHighlight.Count > 0)
   {
     GenDraw.DrawFieldEdges(cellsToHighlight, hightlightColor);
