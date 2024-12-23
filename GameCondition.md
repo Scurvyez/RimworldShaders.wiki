@@ -19,7 +19,7 @@
 | `startTick` | `int` | The game tick at which the condition was first triggered. |
 | `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
-| `uniqueID` | `int` | the condition's unique, numeric identifier. |
+| `uniqueID` | `int` | The condition's unique, numeric identifier. |
 ***
 
 
