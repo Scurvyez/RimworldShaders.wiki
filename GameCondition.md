@@ -1,4 +1,4 @@
-# Inherits _**IExposable**_, _**ILoadReferenceable**_
+# Inherits **IExposable**, **ILoadReferenceable**
 ***
 
 
