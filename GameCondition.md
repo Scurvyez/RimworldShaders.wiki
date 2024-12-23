@@ -1,3 +1,5 @@
+> Namespace: RimWorld<br/>
+> Assembly: Assembly-CSharp.dll<br/>
 > Inherits : **IExposable**, **ILoadReferenceable**
 <br/>
 <br/>
