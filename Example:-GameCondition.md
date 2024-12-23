@@ -73,8 +73,14 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 * Returns: `void`
 
-```cs
-int i = 1;
+```csharp
+public override void ExposeData()
+{
+  base.ExposeData();
+  Scribe_Values.Look(ref curColorIndex, "curColorIndex", 0);
+  Scribe_Values.Look(ref prevColorIndex, "prevColorIndex", 0);
+  Scribe_Values.Look(ref curColorTransition, "curColorTransition", 0f);
+}
 ```
 ***
 
