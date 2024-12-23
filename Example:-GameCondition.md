@@ -87,7 +87,12 @@ public override void ExposeData()
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 * Returns: `void`
 
-
+```csharp
+public override void GameConditionTick()
+{
+  
+}
+```
 ***
 
 ## `GameConditionDraw`
@@ -95,7 +100,12 @@ public override void ExposeData()
 * Use to render custom overlays or effects on the map.
 * Returns: `void`
 
-
+```csharp
+public override void GameConditionDraw()
+{
+  
+}
+```
 ***
 
 ## `Init`
@@ -103,7 +113,12 @@ public override void ExposeData()
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 * Returns: `void`
 
-
+```csharp
+public override void Init()
+{
+  
+}
+```
 ***
 
 ## `End`
@@ -111,80 +126,144 @@ public override void ExposeData()
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 * Returns: `void`
 
-
+```csharp
+public override void End()
+{
+  
+}
+```
 ***
 
 ## `SkyGazeChanceFactor`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 * Returns: `1f`
 
-
+```csharp
+public override void SkyGazeChanceFactor()
+{
+  
+}
+```
 ***
 
 ## `SkyGazeJoyGainFactor`
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 * Returns: `1f`
 
-
+```csharp
+public override void SkyGazeJoyGainFactor()
+{
+  
+}
+```
 ***
 
 ## `TemperatureOffset`
 * Returns the temperature change on the map caused by the game condition.
 * Returns: `0f`
 
-
+```csharp
+public override void TemperatureOffset()
+{
+  
+}
+```
 ***
 
 ## `SkyTargetLerpFactor`
 * Determines how strongly the condition affects the sky’s visual appearance.
 * Returns: `0f`
 
-
+```csharp
+public override void SkyTargetLerpFactor()
+{
+  
+}
+```
 ***
 
 ## `SkyTarget`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 * Returns: `null`
 
-
+```csharp
+public override void SkyTarget()
+{
+  
+}
+```
 ***
 
 ## `AnimalDensityFactor`
 * Returns a multiplier that affects the density of wild animals on the map.
 * Returns: `1f`
 
-
+```csharp
+public override void AnimalDensityFactor()
+{
+  
+}
+```
 ***
 
 ## `PlantDensityFactor`
 * Returns a multiplier that affects the density of plants on the map.
 * Returns: `1f`
 
-
+```csharp
+public override void PlantDensityFactor()
+{
+  
+}
+```
 ***
 
 ## `AllowEnjoyableOutsideNow`
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
 * Returns: `true`
+
+```csharp
+public override void AllowEnjoyableOutsideNow()
+{
+  
+}
+```
 ***
 
 ## `SkyOverlays`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 * Returns: `null`
 
-
+```csharp
+public override void SkyOverlays()
+{
+  
+}
+```
 ***
 
 ## `DoCellSteadyEffects`
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 * Returns: `void`
 
-
+```csharp
+public override void DoCellSteadyEffects()
+{
+  
+}
+```
 ***
 
 ## `ForcedWeather`
 * Specifies if a `WeatherDef` should be enforced on the map during this condition.
 * Returns: `null`
+
+```csharp
+public override void ForcedWeather()
+{
+  
+}
+```
 ***
 
 ## `PostMake`
@@ -193,7 +272,12 @@ public override void ExposeData()
 * Use to initialize additional fields or perform setup tasks specific to the condition.
 * Returns: `void`
 
-
+```csharp
+public override void PostMake()
+{
+  
+}
+```
 ***
 
 ## `RandomizeSettings`
@@ -201,24 +285,45 @@ public override void ExposeData()
 * Allows setting extra grammar rules or constants for condition descriptions.
 * Returns: `void`
 
-
+```csharp
+public override void RandomizeSettings()
+{
+  
+}
+```
 ***
 
 ## `CanApplyOnMap`
 * Determines if the condition can be applied to a specific map.
 * Returns: `true`, unless the map is underground and the `def` does not allow it.
 
-
+```csharp
+public override void CanApplyOnMap()
+{
+  
+}
+```
 ***
 
 ## `HiddenByOtherCondition`
 * Determines if this condition is suppressed or hidden due to another active condition on the map.
 * Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
 
-
+```csharp
+public override void HiddenByOtherCondition()
+{
+  
+}
+```
 ***
 
 ## `GetUniqueLoadID`
 * Generates a unique identifier for saving and loading this condition.
 * Returns: `string`, in the format <TypeName>_<uniqueID>.
 
+```csharp
+public override void GetUniqueLoadID()
+{
+  
+}
+```
