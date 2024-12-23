@@ -70,22 +70,27 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ## ExposeData()
 * Handles serialization and deserialization of the game condition’s data.
+* Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 ***
 
 ## GameConditionTick()
 * Called once per game tick.
+* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 ***
 
 ## GameConditionDraw()
 * Called once per frame.
+* Use to render custom overlays or effects on the map.
 ***
 
 ## Init()
 * Initializes this condition after it is created or loaded.
+* Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 ***
 
 ## End()
-* Ends this condition, removing it from the active conditions list and optionally displaying an end message.
+* Called by the active `GameConditionManager` to run any additional logic when this condition is removed from the list of active conditions.
+* Use to send messages on condition removal, update states, or perform other condition removal tasks.
 ***
 
 ## SkyGazeChanceFactor()
