@@ -1,3 +1,8 @@
+# Inherits _**IExposable**_, _**ILoadReferenceable**_
+***
+
+
+
 # [ Fields ]
 | Name | Type | Description |
 | --- | --- | --- |
