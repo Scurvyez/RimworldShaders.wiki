@@ -89,7 +89,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `End`
-* Called by the active `GameConditionManager` to run any additional logic when this condition is removed from the list of active conditions.
+* Called by the active `GameConditionManager` to run any additional logic as determined via the `Expired` property when this condition should be removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 ***
 
