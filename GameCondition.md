@@ -20,6 +20,15 @@
 | `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
 | `uniqueID` | `int` | The condition's unique, numeric identifier. |
+
+## `cachedAffectedMaps`
+```cs
+private List<Map> cachedAffectedMaps = new List<Map>();
+```
+* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
+***
+
+
 ***
 
 
