@@ -149,24 +149,33 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `ForcedWeather`
-* 
+* Specifies if a `WeatherDef` should be enforced on the map during this condition.
+* Returns: `null`
 ***
 
 ## `PostMake`
-* 
+* Runs immediately after the condition is created.
+* Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
+* Use to initialize additional fields or perform setup tasks specific to the condition.
+* Returns: `void`
 ***
 
 ## `RandomizeSettings`
-* 
+* Randomizes the condition's settings based on provided parameters like `points` and `map`.
+* Allows setting extra grammar rules or constants for condition descriptions.
+* Returns: `void`
 ***
 
 ## `CanApplyOnMap`
-* 
+* Determines if the condition can be applied to a specific map.
+* Returns: `true`, unless the map is underground and the `def` does not allow it.
 ***
 
 ## `HiddenByOtherCondition`
-* 
+* Determines if this condition is suppressed or hidden due to another active condition on the map.
+* Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
 ***
 
 ## `GetUniqueLoadID`
-* 
+* Generates a unique identifier for saving and loading this condition.
+* Returns: `string`, in the format <TypeName>_<uniqueID>.
