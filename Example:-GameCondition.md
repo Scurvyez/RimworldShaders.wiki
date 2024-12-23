@@ -77,9 +77,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 public override void ExposeData()
 {
   base.ExposeData();
-  Scribe_Values.Look(ref curColorIndex, "curColorIndex", 0);
-  Scribe_Values.Look(ref prevColorIndex, "prevColorIndex", 0);
-  Scribe_Values.Look(ref curColorTransition, "curColorTransition", 0f);
+  Scribe_Values.Look(ref mapTemperatureOffset, "mapTemperatureOffset", 0f);
 }
 ```
 ***
