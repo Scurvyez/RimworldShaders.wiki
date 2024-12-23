@@ -18,7 +18,7 @@ private List<Map> cachedAffectedMaps = new List<Map>();
 ```cs
 private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Cached list of maps checked to determine affected maps.
 ***
@@ -27,7 +27,7 @@ private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```cs
 public Thing conditionCauser;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The `Thing` that caused the condition.
 ***
@@ -36,7 +36,7 @@ public Thing conditionCauser;
 ```cs
 public GameConditionDef def;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The `GameConditionDef` containing static data about this condition.
 ***
@@ -45,7 +45,7 @@ public GameConditionDef def;
 ```cs
 public int uniqueID = -1;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The duration, in ticks, for which the condition will last.
 ***
@@ -54,7 +54,7 @@ public int uniqueID = -1;
 ```cs
 public bool forceDisplayAsDuration;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Whether to force the display of the condition's duration, even if it's permanent.
 ***
@@ -63,7 +63,7 @@ public bool forceDisplayAsDuration;
 ```cs
 public GameConditionManager gameConditionManager;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The `GameConditionManager` responsible for handling the condition.
 ***
@@ -72,7 +72,7 @@ public GameConditionManager gameConditionManager;
 ```cs
 private bool permanent;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Indicates whether the condition is permanent.
 ***
@@ -81,7 +81,7 @@ private bool permanent;
 ```cs
 public PsychicRitualDef psychicRitualDef;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The `PsychicRitualDef` associated with the condition, if any.
 ***
@@ -90,7 +90,7 @@ public PsychicRitualDef psychicRitualDef;
 ```cs
 public Quest quest;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The `Quest` associated with the condition, if any.
 ***
@@ -99,7 +99,7 @@ public Quest quest;
 ```cs
 public int startTick;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The game tick at which the condition was first triggered.
 ***
@@ -108,7 +108,7 @@ public int startTick;
 ```cs
 public bool suppressEndMessage;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Whether to suppress the condition's ending message.
 ***
@@ -117,7 +117,7 @@ public bool suppressEndMessage;
 ```cs
 private static List<GameConditionManager> tmpGameConditionManagers = new List<GameConditionManager>();
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Temporary list of `GameConditionManager`'s to reduce allocations during calculations.
 ***
@@ -126,7 +126,7 @@ private static List<GameConditionManager> tmpGameConditionManagers = new List<Ga
 ```cs
 public int uniqueID = -1;
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The condition's unique, numeric identifier.
 <br/>
@@ -139,7 +139,7 @@ public int uniqueID = -1;
 ```cs
 public List<Map> AffectedMaps { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * A list of all maps affected by the condition, including the owning map and any child maps.
 ***
@@ -148,7 +148,7 @@ public List<Map> AffectedMaps { get; }
 ```cs
 public virtual string Description { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The description of the condition.
 ***
@@ -157,7 +157,7 @@ public virtual string Description { get; }
 ```cs
 public int Duration { get; set; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The duration of the condition in ticks. Logs an error if accessed for a permanent condition.
 ***
@@ -166,7 +166,7 @@ public int Duration { get; set; }
 ```cs
 public virtual bool ElectricityDisabled { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Indicates whether the condition disables electricity on the map.
 ***
@@ -175,7 +175,7 @@ public virtual bool ElectricityDisabled { get; }
 ```cs
 public virtual bool Expired { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Indicates whether the condition has expired based on the current game tick and its duration.
 ***
@@ -184,7 +184,7 @@ public virtual bool Expired { get; }
 ```cs
 public virtual string Label { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The label of the condition.
 ***
@@ -193,7 +193,7 @@ public virtual string Label { get; }
 ```cs
 public virtual string LabelCap { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The capitalized version of the Label.
 ***
@@ -202,7 +202,7 @@ public virtual string LabelCap { get; }
 ```cs
 public virtual string LetterText { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The text of the notification or letter associated with the condition.
 ***
@@ -211,7 +211,7 @@ public virtual string LetterText { get; }
 ```cs
 public bool Permanent { get; set; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire.
 ***
@@ -220,7 +220,7 @@ public bool Permanent { get; set; }
 ```cs
 protected Map SingleMap { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
 ***
@@ -229,7 +229,7 @@ protected Map SingleMap { get; }
 ```cs
 public int TicksLeft { get; set; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition.
 ***
@@ -238,7 +238,7 @@ public int TicksLeft { get; set; }
 ```cs
 public int TicksPassed { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The number of game ticks that have passed since the condition started.
 ***
@@ -247,7 +247,7 @@ public int TicksPassed { get; }
 ```cs
 public virtual string TooltipString { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips.
 ***
@@ -256,7 +256,7 @@ public virtual string TooltipString { get; }
 ```cs
 public virtual int TransitionTicks { get; }
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * The number of ticks it takes for the condition to transition (e.g., fade in or out).
 <br/>
@@ -269,7 +269,7 @@ public virtual int TransitionTicks { get; }
 ```cs
 public virtual bool AllowEnjoyableOutsideNow(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `true`
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
@@ -294,7 +294,7 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 ```cs
 public virtual float AnimalDensityFactor(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
 * Returns a multiplier that affects the density of wild animals on the map.
@@ -314,7 +314,7 @@ public override float AnimalDensityFactor(Map map)
 ```cs
 public bool CanApplyOnMap(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 * Determines if the condition can be applied to a specific map.
@@ -344,7 +344,7 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 ```cs
 public virtual void End()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
@@ -366,7 +366,7 @@ public override void End()
 ```cs
 public virtual void ExposeData()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Handles serialization and deserialization of the condition’s data.
@@ -388,7 +388,7 @@ public override void ExposeData()
 ```cs
 public virtual WeatherDef ForcedWeather()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `null`
 * Specifies if a `WeatherDef` should be enforced on the map during this condition.
@@ -413,7 +413,7 @@ public override WeatherDef ForcedWeather()
 ```cs
 public virtual void GameConditionDraw(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Called once per frame while condition is active.
@@ -448,7 +448,7 @@ public override void GameConditionDraw(Map map)
 ```cs
 public virtual void GameConditionTick()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Called once per game tick while the condition is active.
@@ -479,7 +479,7 @@ public override void GameConditionTick()
 ```cs
 public string GetUniqueLoadID()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `string`, in the format `<TypeName>_<uniqueID>`
 * Generates a unique identifier for saving and loading this condition.
@@ -488,7 +488,7 @@ public string GetUniqueLoadID()
 ```cs
 public bool HiddenByOtherCondition(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 * Checks if this condition is suppressed or hidden due to another active condition on the map.
@@ -497,7 +497,7 @@ public bool HiddenByOtherCondition(Map map)
 ```cs
 public virtual void Init()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Initializes the condition after it is created or loaded.
@@ -519,7 +519,7 @@ public override void Init()
 ```cs
 public virtual float PlantDensityFactor(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
 * Returns a multiplier that affects the density of plants on the map.
@@ -539,7 +539,7 @@ public override float PlantDensityFactor(Map map)
 ```cs
 public virtual void PostMake()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Runs immediately after the condition is created.
@@ -562,7 +562,7 @@ public override void PostMake()
 ```cs
 public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
@@ -582,7 +582,7 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 ```cs
 public virtual float SkyGazeChanceFactor(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
@@ -602,7 +602,7 @@ public override float SkyGazeChanceFactor(Map map)
 ```cs
 public virtual float SkyGazeJoyGainFactor(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `1f`
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
@@ -622,7 +622,7 @@ public override float SkyGazeJoyGainFactor(Map map)
 ```cs
 public virtual List<SkyOverlay> SkyOverlays(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `null`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
@@ -645,7 +645,7 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 ```cs
 public virtual SkyTarget? SkyTarget(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `null`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
@@ -665,7 +665,7 @@ public override SkyTarget? SkyTarget(Map map)
 ```cs
 public virtual float SkyTargetLerpFactor(Map map)
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `0f`
 * Determines how strongly the condition affects the sky’s visual appearance.
@@ -686,7 +686,7 @@ public override float SkyTargetLerpFactor(Map map)
 ```cs
 public virtual float TemperatureOffset()
 ```
-> Namespace: RimWorld
+> Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll
 * Returns: `0f`
 * Returns the temperature change caused by the game condition for all maps.
