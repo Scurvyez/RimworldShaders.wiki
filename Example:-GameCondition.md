@@ -121,9 +121,13 @@ public override void GameConditionDraw(Map map)
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// Display a message in the top left of the screen when the condition starts.
+/// </summary>
 public override void Init()
 {
-  
+  base.Init();
+  Messages.Message("A strange blood moon has begun!", MessageTypeDefOf.NegativeEvent);
 }
 ```
 ***
@@ -134,9 +138,13 @@ public override void Init()
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// Display a message in the top left of the screen when the condition ends, if it does.
+/// </summary>
 public override void End()
 {
-  
+  base.End();
+  Messages.Message("The blood moon has ended.", MessageTypeDefOf.NegativeEvent);
 }
 ```
 ***
