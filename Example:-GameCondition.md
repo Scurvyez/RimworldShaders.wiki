@@ -108,7 +108,7 @@ public override void GameConditionTick()
 
 ```csharp
 /// <summary>
-/// Draw highlights around all cells with a specific terrain type.
+/// Highlight all cells with a specific terrain type.
 /// </summary>
 public override void GameConditionDraw(Map map)
 {
