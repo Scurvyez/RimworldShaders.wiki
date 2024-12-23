@@ -1,5 +1,5 @@
 > Inherits : **IExposable**, **ILoadReferenceable**
-***
+***<br/>
 
 
 
@@ -100,7 +100,7 @@ private static List<GameConditionManager> tmpGameConditionManagers = new List<Ga
 public int uniqueID = -1;
 ```
 * The condition's unique, numeric identifier.
-***
+***<br/>
 
 
 
@@ -113,7 +113,7 @@ public int uniqueID = -1;
 | `SingleMap` | `Map` | The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
 | `TicksPassed` | `int` |  The number of game ticks that have passed since the condition started. |
 | `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
-***
+***<br/>
 
 
 
@@ -128,7 +128,7 @@ public int uniqueID = -1;
 | `Expired` | `bool` | Indicates whether the condition has expired based on the current game tick and its duration. |
 | `TooltipString` | `string` | A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips. |
 | `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
-***
+***<br/>
 
 
 
