@@ -115,16 +115,60 @@ public int uniqueID = -1;
 <br/>
 
 # [ Properties | virtual ]
-| Name | Type | Description |
-| --- | --- | --- |
-| `Description` | `string` | The description of the condition. |
-| `Label` | `string` | The label of the condition. |
-| `LabelCap` | `string` | The capitalized version of the Label. |
-| `LetterText` | `string` | The text of the notification or letter associated with the condition. |
-| `ElectricityDisabled` | `bool` | Indicates whether the condition disables electricity on the map. |
-| `Expired` | `bool` | Indicates whether the condition has expired based on the current game tick and its duration. |
-| `TooltipString` | `string` | A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips. |
-| `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
+## `Description`
+```cs
+public virtual string Description
+```
+* The description of the condition.
+***
+
+## `Label`
+```cs
+public virtual string Label
+```
+* The label of the condition.
+***
+
+## `LabelCap`
+```cs
+public virtual string LabelCap
+```
+* The capitalized version of the Label.
+***
+
+## `LetterText`
+```cs
+public virtual string LetterText
+```
+* The text of the notification or letter associated with the condition.
+***
+
+## `ElectricityDisabled`
+```cs
+public virtual bool ElectricityDisabled
+```
+* Indicates whether the condition disables electricity on the map.
+***
+
+## `Expired`
+```cs
+public virtual bool Expired
+```
+* Indicates whether the condition has expired based on the current game tick and its duration.
+***
+
+## `TooltipString`
+```cs
+public virtual string TooltipString
+```
+* A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips.
+***
+
+## `TransitionTicks`
+```cs
+public virtual int TransitionTicks
+```
+* The number of ticks it takes for the condition to transition (e.g., fade in or out).
 <br/>
 <br/>
 
