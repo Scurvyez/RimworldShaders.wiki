@@ -72,6 +72,10 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 * Returns: `void`
+
+```cs
+int i = 1;
+```
 ***
 
 ## `GameConditionTick`
