@@ -68,7 +68,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-## ExposeData
+## `ExposeData`
 * Handles serialization and deserialization of the game condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 ***
