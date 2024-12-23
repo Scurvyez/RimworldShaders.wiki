@@ -204,16 +204,25 @@ public virtual int TransitionTicks { get; }
 
 # [ Members ]
 ## `CanApplyOnMap`
+```cs
+public bool CanApplyOnMap(Map map)
+```
 * Determines if the condition can be applied to a specific map.
 * Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 ***
 
 ## `GetUniqueLoadID`
+```cs
+public string GetUniqueLoadID()
+```
 * Generates a unique identifier for saving and loading this condition.
 * Returns: `string`, in the format `<TypeName>_<uniqueID>`
 ***
 
 ## `HiddenByOtherCondition`
+```cs
+public bool HiddenByOtherCondition(Map map)
+```
 * Checks if this condition is suppressed or hidden due to another active condition on the map.
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 <br/>
@@ -221,6 +230,9 @@ public virtual int TransitionTicks { get; }
 
 # [ Members | virtual ]
 ## `AllowEnjoyableOutsideNow`
+```cs
+public virtual bool AllowEnjoyableOutsideNow(Map map)
+```
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
 * Returns: `true`
 
@@ -241,6 +253,9 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 ***
 
 ## `AnimalDensityFactor`
+```cs
+public virtual float AnimalDensityFactor(Map map)
+```
 * Returns a multiplier that affects the density of wild animals on the map.
 * Returns: `1f`
 
@@ -256,6 +271,9 @@ public override float AnimalDensityFactor(Map map)
 ***
 
 ## `DoCellSteadyEffects`
+```cs
+public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
+```
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 * Returns: `void`
 
@@ -274,6 +292,9 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 ***
 
 ## `End`
+```cs
+public virtual void End()
+```
 * Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 * Returns: `void`
@@ -291,6 +312,9 @@ public override void End()
 ***
 
 ## `ExposeData`
+```cs
+public virtual void ExposeData()
+```
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 * Returns: `void`
@@ -308,6 +332,9 @@ public override void ExposeData()
 ***
 
 ## `ForcedWeather`
+```cs
+public virtual WeatherDef ForcedWeather()
+```
 * Specifies if a `WeatherDef` should be enforced on the map during this condition.
 * Returns: `null`
 
@@ -328,6 +355,9 @@ public override WeatherDef ForcedWeather()
 ***
 
 ## `GameConditionDraw`
+```cs
+public virtual void GameConditionDraw(Map map)
+```
 * Called once per frame while condition is active.
 * Use to render custom overlays or effects on the map.
 * Returns: `void`
@@ -358,6 +388,9 @@ public override void GameConditionDraw(Map map)
 ***
 
 ## `GameConditionTick`
+```cs
+public virtual void GameConditionTick()
+```
 * Called once per game tick while the condition is active.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 * Returns: `void`
@@ -384,6 +417,9 @@ public override void GameConditionTick()
 ***
 
 ## `Init`
+```cs
+public virtual void Init()
+```
 * Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 * Returns: `void`
@@ -401,6 +437,9 @@ public override void Init()
 ***
 
 ## `PlantDensityFactor`
+```cs
+public virtual float PlantDensityFactor(Map map)
+```
 * Returns a multiplier that affects the density of plants on the map.
 * Returns: `1f`
 
@@ -416,6 +455,9 @@ public override float PlantDensityFactor(Map map)
 ***
 
 ## `PostMake`
+```cs
+public virtual void PostMake()
+```
 * Runs immediately after the condition is created.
 * Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
 * Use to initialize additional fields or perform setup tasks specific to the condition.
@@ -434,6 +476,9 @@ public override void PostMake()
 ***
 
 ## `RandomizeSettings`
+```cs
+public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
+```
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
 * Returns: `void`
@@ -449,6 +494,9 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 ```
 
 ## `SkyGazeChanceFactor`
+```cs
+public virtual float SkyGazeChanceFactor(Map map)
+```
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 * Returns: `1f`
 
@@ -464,6 +512,9 @@ public override float SkyGazeChanceFactor(Map map)
 ***
 
 ## `SkyGazeJoyGainFactor`
+```cs
+public virtual float SkyGazeJoyGainFactor(Map map)
+```
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 * Returns: `1f`
 
@@ -479,6 +530,9 @@ public override float SkyGazeJoyGainFactor(Map map)
 ***
 
 ## `SkyOverlays`
+```cs
+public virtual List<SkyOverlay> SkyOverlays(Map map)
+```
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 * Returns: `null`
 
@@ -497,6 +551,9 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 ***
 
 ## `SkyTarget`
+```cs
+public virtual SkyTarget? SkyTarget(Map map)
+```
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 * Returns: `null`
 
@@ -512,6 +569,9 @@ public override SkyTarget? SkyTarget(Map map)
 ***
 
 ## `SkyTargetLerpFactor`
+```cs
+public virtual float SkyTargetLerpFactor(Map map)
+```
 * Determines how strongly the condition affects the sky’s visual appearance.
 * Returns: `0f`
 
@@ -528,6 +588,9 @@ public override float SkyTargetLerpFactor(Map map)
 ***
 
 ## `TemperatureOffset`
+```cs
+public virtual float TemperatureOffset()
+```
 * Returns the temperature change caused by the game condition for all maps.
 * Returns: `0f`
 
