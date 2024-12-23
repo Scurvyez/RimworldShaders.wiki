@@ -41,33 +41,6 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-# Members
-| Name | Return Type | Parameters |
-| --- | --- | --- |
-| `ExposeData()` | `void` |  |
-| `GameConditionTick()` | `void` |  |
-| `GameConditionDraw()` | `void` | `Map` |
-| `Init()` | `void` |  |
-| `End()` | `void` |  |
-| `SkyGazeChanceFactor()` | `float` | `Map` |
-| `SkyGazeJoyGainFactor()` | `float` | `Map` |
-| `TemperatureOffset()` | `float` |  |
-| `SkyTargetLerpFactor()` | `float` | `Map` |
-| `SkyTarget()` | `SkyTarget`? | `Map`  |
-| `AnimalDensityFactor()` | `float` | `Map` |
-| `PlantDensityFactor()` | `float` | `Map` |
-| `AllowEnjoyableOutsideNow()` | `bool` | `Map` |
-| `SkyOverlays()` | `List<SkyOverlay>` | `Map` |
-| `DoCellSteadyEffects()` | `void` | `IntVec3`, `Map` |
-| `ForcedWeather()` | `WeatherDef` |  |
-| `PostMake()` | `void` |  |
-| `RandomizeSettings()` | `void` | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>` |
-| `CanApplyOnMap()` | `bool` | `Map` |
-| `HiddenByOtherCondition()` | `bool` | `Map` |
-| `GetUniqueLoadID()` | `string` |  |
-
-***
-
 ## `ExposeData`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
