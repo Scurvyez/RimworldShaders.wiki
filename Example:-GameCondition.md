@@ -300,11 +300,14 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Clear the roof at every cell if the cell is roofed.
 /// </summary>
 public override void DoCellSteadyEffects(IntVec3 c, Map map)
 {
-  
+  if (c.IsValid && c.Roofed(map))
+  {
+    map.roofGrid.SetRoof(c, RoofDefOf.Clear);
+  }
 }
 ```
 ***
@@ -315,11 +318,16 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Change the weather to clear if it isn't already.
 /// </summary>
 public override WeatherDef ForcedWeather()
 {
-  
+  if (gameConditionManager.ownerMap.weatherManager.curWeather != WeatherDefOf.Clear)
+  {
+    return WeatherDefOf.Clear;
+  }
+
+  return null;
 }
 ```
 ***
@@ -332,11 +340,12 @@ public override WeatherDef ForcedWeather()
 
 ```csharp
 /// <summary>
-/// 
+/// Log the condition's unique ID value once it has been created.
 /// </summary>
 public override void PostMake()
 {
-  
+  base.PostMake();
+  Log.Message("Initialized with ID: " + uniqueID);
 }
 ```
 ***
@@ -348,55 +357,10 @@ public override void PostMake()
 
 ```csharp
 /// <summary>
-/// 
+/// Set a random duration for the condition between 1 and 2 in-game days.
 /// </summary>
 public override void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 {
-  
-}
-```
-***
-
-## `CanApplyOnMap`
-* Determines if the condition can be applied to a specific map.
-* Returns: `true`, unless the map is underground and the `def` does not allow it.
-
-```csharp
-/// <summary>
-/// 
-/// </summary>
-public override bool CanApplyOnMap(Map map)
-{
-  
-}
-```
-***
-
-## `HiddenByOtherCondition`
-* Determines if this condition is suppressed or hidden due to another active condition on the map.
-* Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
-
-```csharp
-/// <summary>
-/// 
-/// </summary>
-public override bool HiddenByOtherCondition(Map map)
-{
-  
-}
-```
-***
-
-## `GetUniqueLoadID`
-* Generates a unique identifier for saving and loading this condition.
-* Returns: `string`, in the format <TypeName>_<uniqueID>.
-
-```csharp
-/// <summary>
-/// 
-/// </summary>
-public override void GetUniqueLoadID()
-{
-  
+  Duration = Rand.RangeInclusive(60000, 120000);
 }
 ```
