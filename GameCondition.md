@@ -105,98 +105,98 @@ public int uniqueID = -1;
 # [ Properties ]
 ## `AffectedMaps`
 ```cs
-public List<Map> AffectedMaps
+public List<Map> AffectedMaps { get; }
 ```
 * A list of all maps affected by the condition, including the owning map and any child maps.
 ***
 
 ## `Description`
 ```cs
-public virtual string Description
+public virtual string Description { get; }
 ```
 * The description of the condition.
 ***
 
 ## `Duration`
 ```cs
-public int Duration
+public int Duration { get; set; }
 ```
 * The duration of the condition in ticks. Logs an error if accessed for a permanent condition.
 ***
 
 ## `ElectricityDisabled`
 ```cs
-public virtual bool ElectricityDisabled
+public virtual bool ElectricityDisabled { get; }
 ```
 * Indicates whether the condition disables electricity on the map.
 ***
 
 ## `Expired`
 ```cs
-public virtual bool Expired
+public virtual bool Expired { get; }
 ```
 * Indicates whether the condition has expired based on the current game tick and its duration.
 ***
 
 ## `Label`
 ```cs
-public virtual string Label
+public virtual string Label { get; }
 ```
 * The label of the condition.
 ***
 
 ## `LabelCap`
 ```cs
-public virtual string LabelCap
+public virtual string LabelCap { get; }
 ```
 * The capitalized version of the Label.
 ***
 
 ## `LetterText`
 ```cs
-public virtual string LetterText
+public virtual string LetterText { get; }
 ```
 * The text of the notification or letter associated with the condition.
 ***
 
 ## `Permanent`
 ```cs
-public bool Permanent
+public bool Permanent { get; set; }
 ```
 * Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire.
 ***
 
 ## `SingleMap`
 ```cs
-protected Map SingleMap
+protected Map SingleMap { get; }
 ```
 * The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
 ***
 
 ## `TicksLeft`
 ```cs
-public int TicksLeft
+public int TicksLeft { get; set; }
 ```
 * The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition.
 ***
 
 ## `TicksPassed`
 ```cs
-public int TicksPassed
+public int TicksPassed { get; }
 ```
 * The number of game ticks that have passed since the condition started.
 ***
 
 ## `TooltipString`
 ```cs
-public virtual string TooltipString
+public virtual string TooltipString { get; }
 ```
 * A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips.
 ***
 
 ## `TransitionTicks`
 ```cs
-public virtual int TransitionTicks
+public virtual int TransitionTicks { get; }
 ```
 * The number of ticks it takes for the condition to transition (e.g., fade in or out).
 <br/>
