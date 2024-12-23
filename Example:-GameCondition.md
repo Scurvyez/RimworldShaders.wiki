@@ -155,11 +155,11 @@ public override void End()
 
 ```csharp
 /// <summary>
-/// 
+/// Double the chance of sky-gazing.
 /// </summary>
 public override float SkyGazeChanceFactor(Map map)
 {
-  
+  return 2f;
 }
 ```
 ***
@@ -170,26 +170,27 @@ public override float SkyGazeChanceFactor(Map map)
 
 ```csharp
 /// <summary>
-/// 
+/// Reduce the amount of joy gained from sky-gazing by half.
 /// </summary>
 public override float SkyGazeJoyGainFactor(Map map)
 {
-  
+  return 0.5f;
 }
 ```
 ***
 
 ## `TemperatureOffset`
-* Returns the temperature change on the map caused by the game condition.
+* Returns the temperature change caused by the game condition for all maps.
 * Returns: `0f`
 
 ```csharp
 /// <summary>
-/// 
+/// Adjust the temperature of all affected maps by +10 degrees Fahrenheit.
+/// Apply the change slowly over the duration of TransitionTicks.
 /// </summary>
 public override float TemperatureOffset()
 {
-  
+  return GameConditionUtility.LerpInOutValue(this, TransitionTicks, 17f);
 }
 ```
 ***
