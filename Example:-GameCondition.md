@@ -76,7 +76,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Called once per game tick.
 ***
 
-## GameConditionDraw(Map map)
+## GameConditionDraw()
 * Called once per frame.
 ***
 
@@ -88,11 +88,11 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Ends this condition, removing it from the active conditions list and optionally displaying an end message.
 ***
 
-## SkyGazeChanceFactor(Map map)
+## SkyGazeChanceFactor()
 
 ***
 
-## SkyGazeJoyGainFactor(Map map)
+## SkyGazeJoyGainFactor()
 
 ***
 
@@ -100,31 +100,31 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-## SkyTargetLerpFactor(Map map)
+## SkyTargetLerpFactor()
 
 ***
 
-## SkyTarget(Map map)
+## SkyTarget()
 
 ***
 
-## AnimalDensityFactor(Map map)
+## AnimalDensityFactor()
 
 ***
 
-## PlantDensityFactor(Map map)
+## PlantDensityFactor()
 
 ***
 
-## AllowEnjoyableOutsideNow(Map map)
+## AllowEnjoyableOutsideNow()
 
 ***
 
-## SkyOverlays(Map map)
+## SkyOverlays()
 
 ***
 
-## DoCellSteadyEffects(IntVec3 c, Map map)
+## DoCellSteadyEffects()
 
 ***
 
@@ -136,11 +136,11 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-## RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
+## RandomizeSettings()
 
 ***
 
-## CanApplyOnMap(Map map)
+## CanApplyOnMap()
 
 ***
 
