@@ -160,7 +160,7 @@ public override void Init()
 public override void End()
 {
   base.End();
-  Messages.Message("The blood moon has ended.", MessageTypeDefOf.NegativeEvent);
+  Messages.Message("The blood moon has ended.", MessageTypeDefOf.PositiveEvent);
 }
 ```
 ***
