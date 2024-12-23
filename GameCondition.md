@@ -10,6 +10,7 @@
 private List<Map> cachedAffectedMaps = new List<Map>();
 ```
 > Namespace: RimWorld
+<br/>
 > Assembly: Assembly-CSharp.dll
 * Cached list of maps affected by the condition.
 ***
