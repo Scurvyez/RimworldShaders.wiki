@@ -25,46 +25,46 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 # Properties
 | Name | Type | Description |
 | --- | --- | --- |
-| Label | `string` | The label of this condition. |
-| LabelCap | `string` | The capitalized version of this Label. |
-| LetterText | `string` | The text of the notification or letter associated with this condition. |
-| Expired | `bool` | Indicates whether this condition has expired based on the current game tick and its duration. |
-| ElectricityDisabled | `bool` | Indicates whether this condition disables electricity on the map. |
-| TicksPassed | `int` |  The number of game ticks that have passed since this condition started. |
-| Description | `string` | The description of this condition. |
-| TransitionTicks | `int` | The number of ticks it takes for this condition to transition (e.g., fade in or out). |
-| TicksLeft | `int` | The number of ticks remaining before this condition expires. Logs an error if accessed for a permanent condition. |
-| Permanent | `bool` | Indicates whether this condition is permanent. Permanent conditions have no duration and don’t expire. |
-| Duration | `int` | The duration of this condition in ticks. Logs an error if accessed for a permanent condition. |
-| TooltipString | `string` | A string providing detailed information about this condition, including its label, start time, duration, and description, formatted for tooltips. |
-| AffectedMaps | `List<Map>` | A list of all maps affected by this condition, including the owning map and any child maps. |
+| `Label` | `string` | The label of this condition. |
+| `LabelCap` | `string` | The capitalized version of this Label. |
+| `LetterText` | `string` | The text of the notification or letter associated with this condition. |
+| `Expired` | `bool` | Indicates whether this condition has expired based on the current game tick and its duration. |
+| `ElectricityDisabled` | `bool` | Indicates whether this condition disables electricity on the map. |
+| `TicksPassed` | `int` |  The number of game ticks that have passed since this condition started. |
+| `Description` | `string` | The description of this condition. |
+| `TransitionTicks` | `int` | The number of ticks it takes for this condition to transition (e.g., fade in or out). |
+| `TicksLeft` | `int` | The number of ticks remaining before this condition expires. Logs an error if accessed for a permanent condition. |
+| `Permanent` | `bool` | Indicates whether this condition is permanent. Permanent conditions have no duration and don’t expire. |
+| `Duration` | `int` | The duration of this condition in ticks. Logs an error if accessed for a permanent condition. |
+| `TooltipString` | `string` | A string providing detailed information about this condition, including its label, start time, duration, and description, formatted for tooltips. |
+| `AffectedMaps` | `List<Map>` | A list of all maps affected by this condition, including the owning map and any child maps. |
 
 ***
 
 # Members
 | Name | Return Type | Parameters |
 | --- | --- | --- |
-| ExposeData | `void` |  |
-| GameConditionTick | `void` |  |
-| GameConditionDraw | `void` | `Map` |
-| Init | `void` |  |
-| End | `void` |  |
-| SkyGazeChanceFactor | `float` | `Map` |
-| SkyGazeJoyGainFactor | `float` | `Map` |
-| TemperatureOffset | `float` |  |
-| SkyTargetLerpFactor | `float` | `Map` |
-| SkyTarget | `SkyTarget`? | `Map`  |
-| AnimalDensityFactor | `float` | `Map` |
-| PlantDensityFactor | `float` | `Map` |
-| AllowEnjoyableOutsideNow | `bool` | `Map` |
-| SkyOverlays | `List<SkyOverlay>` | `Map` |
-| DoCellSteadyEffects | `void` | `IntVec3`, `Map` |
-| ForcedWeather | `WeatherDef` |  |
-| PostMake | `void` |  |
-| RandomizeSettings | `void` | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>` |
-| CanApplyOnMap | `bool` | `Map` |
-| HiddenByOtherCondition | `bool` | `Map` |
-| GetUniqueLoadID | `string` |  |
+| `ExposeData()` | `void` |  |
+| `GameConditionTick()` | `void` |  |
+| `GameConditionDraw()` | `void` | `Map` |
+| `Init()` | `void` |  |
+| `End()` | `void` |  |
+| `SkyGazeChanceFactor()` | `float` | `Map` |
+| `SkyGazeJoyGainFactor()` | `float` | `Map` |
+| `TemperatureOffset()` | `float` |  |
+| `SkyTargetLerpFactor()` | `float` | `Map` |
+| `SkyTarget()` | `SkyTarget`? | `Map`  |
+| `AnimalDensityFactor()` | `float` | `Map` |
+| `PlantDensityFactor()` | `float` | `Map` |
+| `AllowEnjoyableOutsideNow()` | `bool` | `Map` |
+| `SkyOverlays()` | `List<SkyOverlay>` | `Map` |
+| `DoCellSteadyEffects()` | `void` | `IntVec3`, `Map` |
+| `ForcedWeather()` | `WeatherDef` |  |
+| `PostMake()` | `void` |  |
+| `RandomizeSettings()` | `void` | `float`, `Map`, `List<Rule>`, `Dictionary<string, string>` |
+| `CanApplyOnMap()` | `bool` | `Map` |
+| `HiddenByOtherCondition()` | `bool` | `Map` |
+| `GetUniqueLoadID()` | `string` |  |
 
 ***
 
