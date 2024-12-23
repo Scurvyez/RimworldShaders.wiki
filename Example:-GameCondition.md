@@ -51,6 +51,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 public override void ExposeData()
 {
   base.ExposeData();
+  // save a new temperature offset value which may change across save states
   Scribe_Values.Look(ref mapTemperatureOffset, "mapTemperatureOffset", 0f);
 }
 ```
@@ -71,7 +72,8 @@ public override void GameConditionTick()
     {
       if (!pawn.Dead && pawn.Spawned)
       {
-        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f)); // Deals 1 burn damage to all pawns every 2,000 ticks.
+        // deal 1 burn damage to all pawns every 2,000 ticks
+        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f));
       }
     }
   }
@@ -85,9 +87,25 @@ public override void GameConditionTick()
 * Returns: `void`
 
 ```csharp
-public override void GameConditionDraw()
+public override void GameConditionDraw(Map map)
 {
-  
+  // find all cells with shallow water
+  TerrainDef desiredTerrain = TerrainDefOf.WaterShallow;
+  List<IntVec3> cellsToHighlight = new List<IntVec3>();
+
+  foreach (IntVec3 cell in map.AllCells)
+  {
+    if (map.terrainGrid.TerrainAt(cell) == desiredTerrain)
+    {
+      cellsToHighlight.Add(cell);
+    }
+  }
+
+  // highlight the selected cells
+  if (cellsToHighlight.Count > 0)
+  {
+    GenDraw.DrawFieldEdges(cellsToHighlight, hightlightColor);
+  }
 }
 ```
 ***
