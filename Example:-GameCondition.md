@@ -68,89 +68,89 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
-## ExposeData()
+## ExposeData
 * Handles serialization and deserialization of the game condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 ***
 
-## GameConditionTick()
+## GameConditionTick
 * Called once per game tick.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 ***
 
-## GameConditionDraw()
+## GameConditionDraw
 * Called once per frame.
 * Use to render custom overlays or effects on the map.
 ***
 
-## Init()
+## Init
 * Initializes this condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 ***
 
-## End()
+## End
 * Called by the active `GameConditionManager` to run any additional logic when this condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 ***
 
-## SkyGazeChanceFactor()
+## SkyGazeChanceFactor
 
 ***
 
-## SkyGazeJoyGainFactor()
+## SkyGazeJoyGainFactor
 
 ***
 
-## TemperatureOffset()
+## TemperatureOffset
 
 ***
 
-## SkyTargetLerpFactor()
+## SkyTargetLerpFactor
 
 ***
 
-## SkyTarget()
+## SkyTarget
 
 ***
 
-## AnimalDensityFactor()
+## AnimalDensityFactor
 
 ***
 
-## PlantDensityFactor()
+## PlantDensityFactor
 
 ***
 
-## AllowEnjoyableOutsideNow()
+## AllowEnjoyableOutsideNow
 
 ***
 
-## SkyOverlays()
+## SkyOverlays
 
 ***
 
-## DoCellSteadyEffects()
+## DoCellSteadyEffects
 
 ***
 
-## ForcedWeather()
+## ForcedWeather
 
 ***
 
-## PostMake()
+## PostMake
 
 ***
 
-## RandomizeSettings()
+## RandomizeSettings
 
 ***
 
-## CanApplyOnMap()
+## CanApplyOnMap
 
 ***
 
-## HiddenByOtherCondition()
+## HiddenByOtherCondition
 
 ***
 
-## GetUniqueLoadID()
+## GetUniqueLoadID
