@@ -2,11 +2,14 @@
 <br/>
 <br/>
 
+
+
 # [ Fields ]
 ## `cachedAffectedMaps`
 ```cs
 private List<Map> cachedAffectedMaps = new List<Map>();
 ```
+* Namespace: RimWorld
 * Cached list of maps affected by the condition.
 ***
 
@@ -14,6 +17,7 @@ private List<Map> cachedAffectedMaps = new List<Map>();
 ```cs
 private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```
+* Namespace: RimWorld
 * Cached list of maps checked to determine affected maps.
 ***
 
@@ -21,6 +25,7 @@ private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```cs
 public Thing conditionCauser;
 ```
+* Namespace: RimWorld
 * The `Thing` that caused the condition.
 ***
 
@@ -28,6 +33,7 @@ public Thing conditionCauser;
 ```cs
 public GameConditionDef def;
 ```
+* Namespace: RimWorld
 * The `GameConditionDef` containing static data about this condition.
 ***
 
@@ -35,6 +41,7 @@ public GameConditionDef def;
 ```cs
 public int uniqueID = -1;
 ```
+* Namespace: RimWorld
 * The duration, in ticks, for which the condition will last.
 ***
 
@@ -42,6 +49,7 @@ public int uniqueID = -1;
 ```cs
 public bool forceDisplayAsDuration;
 ```
+* Namespace: RimWorld
 * Whether to force the display of the condition's duration, even if it's permanent.
 ***
 
@@ -49,6 +57,7 @@ public bool forceDisplayAsDuration;
 ```cs
 public GameConditionManager gameConditionManager;
 ```
+* Namespace: RimWorld
 * The `GameConditionManager` responsible for handling the condition.
 ***
 
@@ -56,6 +65,7 @@ public GameConditionManager gameConditionManager;
 ```cs
 private bool permanent;
 ```
+* Namespace: RimWorld
 * Indicates whether the condition is permanent.
 ***
 
@@ -63,6 +73,7 @@ private bool permanent;
 ```cs
 public PsychicRitualDef psychicRitualDef;
 ```
+* Namespace: RimWorld
 * The `PsychicRitualDef` associated with the condition, if any.
 ***
 
@@ -70,6 +81,7 @@ public PsychicRitualDef psychicRitualDef;
 ```cs
 public Quest quest;
 ```
+* Namespace: RimWorld
 * The `Quest` associated with the condition, if any.
 ***
 
@@ -77,6 +89,7 @@ public Quest quest;
 ```cs
 public int startTick;
 ```
+* Namespace: RimWorld
 * The game tick at which the condition was first triggered.
 ***
 
@@ -84,6 +97,7 @@ public int startTick;
 ```cs
 public bool suppressEndMessage;
 ```
+* Namespace: RimWorld
 * Whether to suppress the condition's ending message.
 ***
 
@@ -91,6 +105,7 @@ public bool suppressEndMessage;
 ```cs
 private static List<GameConditionManager> tmpGameConditionManagers = new List<GameConditionManager>();
 ```
+* Namespace: RimWorld
 * Temporary list of `GameConditionManager`'s to reduce allocations during calculations.
 ***
 
@@ -98,15 +113,19 @@ private static List<GameConditionManager> tmpGameConditionManagers = new List<Ga
 ```cs
 public int uniqueID = -1;
 ```
+* Namespace: RimWorld
 * The condition's unique, numeric identifier.
 <br/>
 <br/>
+
+
 
 # [ Properties ]
 ## `AffectedMaps`
 ```cs
 public List<Map> AffectedMaps { get; }
 ```
+* Namespace: RimWorld
 * A list of all maps affected by the condition, including the owning map and any child maps.
 ***
 
@@ -114,6 +133,7 @@ public List<Map> AffectedMaps { get; }
 ```cs
 public virtual string Description { get; }
 ```
+* Namespace: RimWorld
 * The description of the condition.
 ***
 
@@ -121,6 +141,7 @@ public virtual string Description { get; }
 ```cs
 public int Duration { get; set; }
 ```
+* Namespace: RimWorld
 * The duration of the condition in ticks. Logs an error if accessed for a permanent condition.
 ***
 
@@ -128,6 +149,7 @@ public int Duration { get; set; }
 ```cs
 public virtual bool ElectricityDisabled { get; }
 ```
+* Namespace: RimWorld
 * Indicates whether the condition disables electricity on the map.
 ***
 
@@ -135,6 +157,7 @@ public virtual bool ElectricityDisabled { get; }
 ```cs
 public virtual bool Expired { get; }
 ```
+* Namespace: RimWorld
 * Indicates whether the condition has expired based on the current game tick and its duration.
 ***
 
@@ -142,6 +165,7 @@ public virtual bool Expired { get; }
 ```cs
 public virtual string Label { get; }
 ```
+* Namespace: RimWorld
 * The label of the condition.
 ***
 
@@ -149,6 +173,7 @@ public virtual string Label { get; }
 ```cs
 public virtual string LabelCap { get; }
 ```
+* Namespace: RimWorld
 * The capitalized version of the Label.
 ***
 
@@ -156,6 +181,7 @@ public virtual string LabelCap { get; }
 ```cs
 public virtual string LetterText { get; }
 ```
+* Namespace: RimWorld
 * The text of the notification or letter associated with the condition.
 ***
 
@@ -163,6 +189,7 @@ public virtual string LetterText { get; }
 ```cs
 public bool Permanent { get; set; }
 ```
+* Namespace: RimWorld
 * Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire.
 ***
 
@@ -170,6 +197,7 @@ public bool Permanent { get; set; }
 ```cs
 protected Map SingleMap { get; }
 ```
+* Namespace: RimWorld
 * The map the `GameConditionManager` is managing, which is the "owner map" of this `GameCondition`.
 ***
 
@@ -177,6 +205,7 @@ protected Map SingleMap { get; }
 ```cs
 public int TicksLeft { get; set; }
 ```
+* Namespace: RimWorld
 * The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition.
 ***
 
@@ -184,6 +213,7 @@ public int TicksLeft { get; set; }
 ```cs
 public int TicksPassed { get; }
 ```
+* Namespace: RimWorld
 * The number of game ticks that have passed since the condition started.
 ***
 
@@ -191,6 +221,7 @@ public int TicksPassed { get; }
 ```cs
 public virtual string TooltipString { get; }
 ```
+* Namespace: RimWorld
 * A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips.
 ***
 
@@ -198,19 +229,23 @@ public virtual string TooltipString { get; }
 ```cs
 public virtual int TransitionTicks { get; }
 ```
+* Namespace: RimWorld
 * The number of ticks it takes for the condition to transition (e.g., fade in or out).
 <br/>
 <br/>
+
+
 
 # [ Members ]
 ## `AllowEnjoyableOutsideNow`
 ```cs
 public virtual bool AllowEnjoyableOutsideNow(Map map)
 ```
-* Determines whether pawns consider it safe or enjoyable to be outdoors.
+* Namespace: RimWorld
 * Returns: `true`
+* Determines whether pawns consider it safe or enjoyable to be outdoors.
 
-```csharp
+```cs
 /// <summary>
 /// Don't allow enjoyable outside activities when it's raining.
 /// </summary>
@@ -230,10 +265,11 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 ```cs
 public virtual float AnimalDensityFactor(Map map)
 ```
-* Returns a multiplier that affects the density of wild animals on the map.
+* Namespace: RimWorld
 * Returns: `1f`
+* Returns a multiplier that affects the density of wild animals on the map.
 
-```csharp
+```cs
 /// <summary>
 /// Reduce animal density by 80%.
 /// </summary>
@@ -248,9 +284,9 @@ public override float AnimalDensityFactor(Map map)
 ```cs
 public bool CanApplyOnMap(Map map)
 ```
-* Determines if the condition can be applied to a specific map.
+* Namespace: RimWorld
 * Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
-***
+* Determines if the condition can be applied to a specific map.
 
 ## `DoCellSteadyEffects`
 ```cs
@@ -259,7 +295,7 @@ public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 * Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Clear the roof at every cell if the cell is roofed.
 /// </summary>
@@ -277,11 +313,12 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 ```cs
 public virtual void End()
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Display a message in the top left of the screen when the condition ends, if it does.
 /// </summary>
@@ -297,11 +334,12 @@ public override void End()
 ```cs
 public virtual void ExposeData()
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Save a new temperature offset value which may change across save states.
 /// </summary>
@@ -317,10 +355,11 @@ public override void ExposeData()
 ```cs
 public virtual WeatherDef ForcedWeather()
 ```
-* Specifies if a `WeatherDef` should be enforced on the map during this condition.
+* Namespace: RimWorld
 * Returns: `null`
+* Specifies if a `WeatherDef` should be enforced on the map during this condition.
 
-```csharp
+```cs
 /// <summary>
 /// Change the weather to clear if it isn't already.
 /// </summary>
@@ -340,11 +379,12 @@ public override WeatherDef ForcedWeather()
 ```cs
 public virtual void GameConditionDraw(Map map)
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Called once per frame while condition is active.
 * Use to render custom overlays or effects on the map.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Highlight all cells with a specific terrain type.
 /// </summary>
@@ -373,11 +413,12 @@ public override void GameConditionDraw(Map map)
 ```cs
 public virtual void GameConditionTick()
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Called once per game tick while the condition is active.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Deal 1 burn damage to all pawns every 2,000 ticks.
 /// </summary>
@@ -402,27 +443,28 @@ public override void GameConditionTick()
 ```cs
 public string GetUniqueLoadID()
 ```
-* Generates a unique identifier for saving and loading this condition.
+* Namespace: RimWorld
 * Returns: `string`, in the format `<TypeName>_<uniqueID>`
-***
+* Generates a unique identifier for saving and loading this condition.
 
 ## `HiddenByOtherCondition`
 ```cs
 public bool HiddenByOtherCondition(Map map)
 ```
-* Checks if this condition is suppressed or hidden due to another active condition on the map.
+* Namespace: RimWorld
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
-***
+* Checks if this condition is suppressed or hidden due to another active condition on the map.
 
 ## `Init`
 ```cs
 public virtual void Init()
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Display a message in the top left of the screen when the condition starts.
 /// </summary>
@@ -438,10 +480,11 @@ public override void Init()
 ```cs
 public virtual float PlantDensityFactor(Map map)
 ```
-* Returns a multiplier that affects the density of plants on the map.
+* Namespace: RimWorld
 * Returns: `1f`
+* Returns a multiplier that affects the density of plants on the map.
 
-```csharp
+```cs
 /// <summary>
 /// Reduce plant density by 50%.
 /// </summary>
@@ -456,12 +499,13 @@ public override float PlantDensityFactor(Map map)
 ```cs
 public virtual void PostMake()
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Runs immediately after the condition is created.
 * Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
 * Use to initialize additional fields or perform setup tasks specific to the condition.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Log the condition's unique ID value once it has been created.
 /// </summary>
@@ -477,11 +521,12 @@ public override void PostMake()
 ```cs
 public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 ```
+* Namespace: RimWorld
+* Returns: `void`
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
-* Returns: `void`
 
-```csharp
+```cs
 /// <summary>
 /// Set a random duration for the condition between 1 and 2 in-game days.
 /// </summary>
@@ -495,10 +540,11 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 ```cs
 public virtual float SkyGazeChanceFactor(Map map)
 ```
-* Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
+* Namespace: RimWorld
 * Returns: `1f`
+* Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 
-```csharp
+```cs
 /// <summary>
 /// Double the chance of sky-gazing.
 /// </summary>
@@ -513,10 +559,11 @@ public override float SkyGazeChanceFactor(Map map)
 ```cs
 public virtual float SkyGazeJoyGainFactor(Map map)
 ```
-* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
+* Namespace: RimWorld
 * Returns: `1f`
+* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 
-```csharp
+```cs
 /// <summary>
 /// Reduce the amount of joy gained from sky-gazing by half.
 /// </summary>
@@ -531,10 +578,11 @@ public override float SkyGazeJoyGainFactor(Map map)
 ```cs
 public virtual List<SkyOverlay> SkyOverlays(Map map)
 ```
-* Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
+* Namespace: RimWorld
 * Returns: `null`
+* Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 
-```csharp
+```cs
 /// <summary>
 /// Add a fog overlay to the sky.
 /// </summary>
@@ -552,10 +600,11 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 ```cs
 public virtual SkyTarget? SkyTarget(Map map)
 ```
-* Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
+* Namespace: RimWorld
 * Returns: `null`
+* Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 
-```csharp
+```cs
 /// <summary>
 /// Set a custom sky effect with red and blue tones.
 /// </summary>
@@ -570,10 +619,11 @@ public override SkyTarget? SkyTarget(Map map)
 ```cs
 public virtual float SkyTargetLerpFactor(Map map)
 ```
-* Determines how strongly the condition affects the sky’s visual appearance.
+* Namespace: RimWorld
 * Returns: `0f`
+* Determines how strongly the condition affects the sky’s visual appearance.
 
-```csharp
+```cs
 /// <summary>
 /// Smoothly transition from the current SkyTarget to the one set by this instance. 
 /// Apply over the duration of TransitionTicks.
@@ -589,10 +639,11 @@ public override float SkyTargetLerpFactor(Map map)
 ```cs
 public virtual float TemperatureOffset()
 ```
-* Returns the temperature change caused by the game condition for all maps.
+* Namespace: RimWorld
 * Returns: `0f`
+* Returns the temperature change caused by the game condition for all maps.
 
-```csharp
+```cs
 /// <summary>
 /// Adjust the temperature of all affected maps by +10 degrees Fahrenheit.
 /// Apply the change slowly over the duration of TransitionTicks.
