@@ -94,7 +94,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `SkyGazeChanceFactor`
-* 
+* A multiplier used to determine the chance that pawns will engage in sky-gazing recreation.
 ***
 
 ## `SkyGazeJoyGainFactor`
