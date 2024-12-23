@@ -1,8 +1,3 @@
-Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
-
-***
-
-
 # [ Fields ]
 | Name | Type | Description |
 | --- | --- | --- |
