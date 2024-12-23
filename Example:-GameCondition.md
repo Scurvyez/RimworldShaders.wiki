@@ -28,16 +28,23 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | Name | Type | Description |
 | --- | --- | --- |
 | `AffectedMaps` | `List<Map>` | A list of all maps affected by the condition, including the owning map and any child maps. |
-| `Description` | `string` | The description of the condition. |
 | `Duration` | `int` | The duration of the condition in ticks. Logs an error if accessed for a permanent condition. |
-| `ElectricityDisabled` | `bool` | Indicates whether the condition disables electricity on the map. |
-| `Expired` | `bool` | Indicates whether the condition has expired based on the current game tick and its duration. |
-| `Label` | `string` | The label of the condition. |
-| `LabelCap` | `string` | The capitalized version of the Label. |
-| `LetterText` | `string` | The text of the notification or letter associated with the condition. |
 | `Permanent` | `bool` | Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire. |
 | `TicksPassed` | `int` |  The number of game ticks that have passed since the condition started. |
 | `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
+***
+
+
+
+# [ Properties | virtual ]
+| Name | Type | Description |
+| --- | --- | --- |
+| `Description` | `string` | The description of the condition. |
+| `Label` | `string` | The label of the condition. |
+| `LabelCap` | `string` | The capitalized version of the Label. |
+| `LetterText` | `string` | The text of the notification or letter associated with the condition. |
+| `ElectricityDisabled` | `bool` | Indicates whether the condition disables electricity on the map. |
+| `Expired` | `bool` | Indicates whether the condition has expired based on the current game tick and its duration. |
 | `TooltipString` | `string` | A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips. |
 | `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
 ***
