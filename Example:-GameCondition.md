@@ -139,7 +139,7 @@ public override void End()
 * Returns: `1f`
 
 ```csharp
-public override void SkyGazeChanceFactor()
+public override float SkyGazeChanceFactor(Map map)
 {
   
 }
@@ -151,7 +151,7 @@ public override void SkyGazeChanceFactor()
 * Returns: `1f`
 
 ```csharp
-public override void SkyGazeJoyGainFactor()
+public override float SkyGazeJoyGainFactor(Map map)
 {
   
 }
@@ -163,7 +163,7 @@ public override void SkyGazeJoyGainFactor()
 * Returns: `0f`
 
 ```csharp
-public override void TemperatureOffset()
+public override float TemperatureOffset()
 {
   
 }
@@ -175,7 +175,7 @@ public override void TemperatureOffset()
 * Returns: `0f`
 
 ```csharp
-public override void SkyTargetLerpFactor()
+public override float SkyTargetLerpFactor(Map map)
 {
   
 }
@@ -187,7 +187,7 @@ public override void SkyTargetLerpFactor()
 * Returns: `null`
 
 ```csharp
-public override void SkyTarget()
+public override SkyTarget? SkyTarget(Map map)
 {
   
 }
@@ -199,7 +199,7 @@ public override void SkyTarget()
 * Returns: `1f`
 
 ```csharp
-public override void AnimalDensityFactor()
+public override float AnimalDensityFactor(Map map)
 {
   
 }
@@ -211,7 +211,7 @@ public override void AnimalDensityFactor()
 * Returns: `1f`
 
 ```csharp
-public override void PlantDensityFactor()
+public override float PlantDensityFactor(Map map)
 {
   
 }
@@ -223,7 +223,7 @@ public override void PlantDensityFactor()
 * Returns: `true`
 
 ```csharp
-public override void AllowEnjoyableOutsideNow()
+public override bool AllowEnjoyableOutsideNow(Map map)
 {
   
 }
@@ -235,7 +235,7 @@ public override void AllowEnjoyableOutsideNow()
 * Returns: `null`
 
 ```csharp
-public override void SkyOverlays()
+public override List<SkyOverlay> SkyOverlays(Map map)
 {
   
 }
@@ -247,7 +247,7 @@ public override void SkyOverlays()
 * Returns: `void`
 
 ```csharp
-public override void DoCellSteadyEffects()
+public override void DoCellSteadyEffects(IntVec3 c, Map map)
 {
   
 }
@@ -259,7 +259,7 @@ public override void DoCellSteadyEffects()
 * Returns: `null`
 
 ```csharp
-public override void ForcedWeather()
+public override WeatherDef ForcedWeather()
 {
   
 }
@@ -286,7 +286,7 @@ public override void PostMake()
 * Returns: `void`
 
 ```csharp
-public override void RandomizeSettings()
+public override void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 {
   
 }
@@ -298,7 +298,7 @@ public override void RandomizeSettings()
 * Returns: `true`, unless the map is underground and the `def` does not allow it.
 
 ```csharp
-public override void CanApplyOnMap()
+public override bool CanApplyOnMap(Map map)
 {
   
 }
@@ -310,7 +310,7 @@ public override void CanApplyOnMap()
 * Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
 
 ```csharp
-public override void HiddenByOtherCondition()
+public override bool HiddenByOtherCondition(Map map)
 {
   
 }
