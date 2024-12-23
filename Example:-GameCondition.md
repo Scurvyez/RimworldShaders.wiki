@@ -154,6 +154,9 @@ public override void End()
 * Returns: `1f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float SkyGazeChanceFactor(Map map)
 {
   
@@ -166,6 +169,9 @@ public override float SkyGazeChanceFactor(Map map)
 * Returns: `1f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float SkyGazeJoyGainFactor(Map map)
 {
   
@@ -178,6 +184,9 @@ public override float SkyGazeJoyGainFactor(Map map)
 * Returns: `0f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float TemperatureOffset()
 {
   
@@ -190,6 +199,9 @@ public override float TemperatureOffset()
 * Returns: `0f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float SkyTargetLerpFactor(Map map)
 {
   
@@ -214,6 +226,9 @@ public override SkyTarget? SkyTarget(Map map)
 * Returns: `1f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float AnimalDensityFactor(Map map)
 {
   
@@ -226,6 +241,9 @@ public override float AnimalDensityFactor(Map map)
 * Returns: `1f`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override float PlantDensityFactor(Map map)
 {
   
@@ -238,6 +256,9 @@ public override float PlantDensityFactor(Map map)
 * Returns: `true`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override bool AllowEnjoyableOutsideNow(Map map)
 {
   
@@ -250,6 +271,9 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 * Returns: `null`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override List<SkyOverlay> SkyOverlays(Map map)
 {
   
@@ -262,6 +286,9 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override void DoCellSteadyEffects(IntVec3 c, Map map)
 {
   
@@ -274,6 +301,9 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 * Returns: `null`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override WeatherDef ForcedWeather()
 {
   
@@ -288,6 +318,9 @@ public override WeatherDef ForcedWeather()
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override void PostMake()
 {
   
@@ -301,6 +334,9 @@ public override void PostMake()
 * Returns: `void`
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 {
   
@@ -313,6 +349,9 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 * Returns: `true`, unless the map is underground and the `def` does not allow it.
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override bool CanApplyOnMap(Map map)
 {
   
@@ -325,6 +364,9 @@ public override bool CanApplyOnMap(Map map)
 * Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override bool HiddenByOtherCondition(Map map)
 {
   
@@ -337,6 +379,9 @@ public override bool HiddenByOtherCondition(Map map)
 * Returns: `string`, in the format <TypeName>_<uniqueID>.
 
 ```csharp
+/// <summary>
+/// 
+/// </summary>
 public override void GetUniqueLoadID()
 {
   
