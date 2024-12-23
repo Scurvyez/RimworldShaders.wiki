@@ -86,59 +86,81 @@ public override void ExposeData()
 * Called once per game tick.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 * Returns: `void`
+
+
 ***
 
 ## `GameConditionDraw`
 * Called once per frame.
 * Use to render custom overlays or effects on the map.
 * Returns: `void`
+
+
 ***
 
 ## `Init`
 * Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 * Returns: `void`
+
+
 ***
 
 ## `End`
 * Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 * Returns: `void`
+
+
 ***
 
 ## `SkyGazeChanceFactor`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 * Returns: `1f`
+
+
 ***
 
 ## `SkyGazeJoyGainFactor`
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 * Returns: `1f`
+
+
 ***
 
 ## `TemperatureOffset`
 * Returns the temperature change on the map caused by the game condition.
 * Returns: `0f`
+
+
 ***
 
 ## `SkyTargetLerpFactor`
 * Determines how strongly the condition affects the sky’s visual appearance.
 * Returns: `0f`
+
+
 ***
 
 ## `SkyTarget`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 * Returns: `null`
+
+
 ***
 
 ## `AnimalDensityFactor`
 * Returns a multiplier that affects the density of wild animals on the map.
 * Returns: `1f`
+
+
 ***
 
 ## `PlantDensityFactor`
 * Returns a multiplier that affects the density of plants on the map.
 * Returns: `1f`
+
+
 ***
 
 ## `AllowEnjoyableOutsideNow`
@@ -149,11 +171,15 @@ public override void ExposeData()
 ## `SkyOverlays`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 * Returns: `null`
+
+
 ***
 
 ## `DoCellSteadyEffects`
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 * Returns: `void`
+
+
 ***
 
 ## `ForcedWeather`
@@ -166,24 +192,33 @@ public override void ExposeData()
 * Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
 * Use to initialize additional fields or perform setup tasks specific to the condition.
 * Returns: `void`
+
+
 ***
 
 ## `RandomizeSettings`
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
 * Returns: `void`
+
+
 ***
 
 ## `CanApplyOnMap`
 * Determines if the condition can be applied to a specific map.
 * Returns: `true`, unless the map is underground and the `def` does not allow it.
+
+
 ***
 
 ## `HiddenByOtherCondition`
 * Determines if this condition is suppressed or hidden due to another active condition on the map.
 * Returns: `false`, unless `def.silencedByConditions` contains any nullifying condition.
+
+
 ***
 
 ## `GetUniqueLoadID`
 * Generates a unique identifier for saving and loading this condition.
 * Returns: `string`, in the format <TypeName>_<uniqueID>.
+
