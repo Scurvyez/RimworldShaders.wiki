@@ -63,6 +63,76 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 
 # [ Members | virtual ]
+## `AllowEnjoyableOutsideNow`
+* Determines whether pawns consider it safe or enjoyable to be outdoors.
+* Returns: `true`
+
+```csharp
+/// <summary>
+/// Don't allow enjoyable outside activities when it's raining.
+/// </summary>
+public override bool AllowEnjoyableOutsideNow(Map map)
+{
+  if (map.weatherManager.curWeather == WeatherDefOf.Rain)
+  {
+    return false;
+  }
+
+  return true;
+}
+```
+***
+
+## `AnimalDensityFactor`
+* Returns a multiplier that affects the density of wild animals on the map.
+* Returns: `1f`
+
+```csharp
+/// <summary>
+/// Reduce animal density by 80%.
+/// </summary>
+public override float AnimalDensityFactor(Map map)
+{
+  return 0.2f;
+}
+```
+***
+
+## `DoCellSteadyEffects`
+* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
+* Returns: `void`
+
+```csharp
+/// <summary>
+/// Clear the roof at every cell if the cell is roofed.
+/// </summary>
+public override void DoCellSteadyEffects(IntVec3 c, Map map)
+{
+  if (c.IsValid && c.Roofed(map))
+  {
+    map.roofGrid.SetRoof(c, RoofDefOf.Clear);
+  }
+}
+```
+***
+
+## `End`
+* Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
+* Use to send messages on condition removal, update states, or perform other condition removal tasks.
+* Returns: `void`
+
+```csharp
+/// <summary>
+/// Display a message in the top left of the screen when the condition ends, if it does.
+/// </summary>
+public override void End()
+{
+  base.End();
+  Messages.Message("The blood moon has ended.", MessageTypeDefOf.PositiveEvent);
+}
+```
+***
+
 ## `ExposeData`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
@@ -80,28 +150,22 @@ public override void ExposeData()
 ```
 ***
 
-## `GameConditionTick`
-* Called once per game tick while condition is active.
-* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
-* Returns: `void`
+## `ForcedWeather`
+* Specifies if a `WeatherDef` should be enforced on the map during this condition.
+* Returns: `null`
 
 ```csharp
 /// <summary>
-/// Deal 1 burn damage to all pawns every 2,000 ticks.
+/// Change the weather to clear if it isn't already.
 /// </summary>
-public override void GameConditionTick()
+public override WeatherDef ForcedWeather()
 {
-  if (Find.TickManager.TicksGame % 2000 != 0) return;
-  foreach (Map map in AffectedMaps)
+  if (gameConditionManager.ownerMap.weatherManager.curWeather != WeatherDefOf.Clear)
   {
-    foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
-    {
-      if (!pawn.Dead && pawn.Spawned)
-      {
-        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f));
-      }
-    }
+    return WeatherDefOf.Clear;
   }
+
+  return null;
 }
 ```
 ***
@@ -136,6 +200,32 @@ public override void GameConditionDraw(Map map)
 ```
 ***
 
+## `GameConditionTick`
+* Called once per game tick while the condition is active.
+* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
+* Returns: `void`
+
+```csharp
+/// <summary>
+/// Deal 1 burn damage to all pawns every 2,000 ticks.
+/// </summary>
+public override void GameConditionTick()
+{
+  if (Find.TickManager.TicksGame % 2000 != 0) return;
+  foreach (Map map in AffectedMaps)
+  {
+    foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+    {
+      if (!pawn.Dead && pawn.Spawned)
+      {
+        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f));
+      }
+    }
+  }
+}
+```
+***
+
 ## `Init`
 * Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
@@ -153,115 +243,6 @@ public override void Init()
 ```
 ***
 
-## `End`
-* Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
-* Use to send messages on condition removal, update states, or perform other condition removal tasks.
-* Returns: `void`
-
-```csharp
-/// <summary>
-/// Display a message in the top left of the screen when the condition ends, if it does.
-/// </summary>
-public override void End()
-{
-  base.End();
-  Messages.Message("The blood moon has ended.", MessageTypeDefOf.PositiveEvent);
-}
-```
-***
-
-## `SkyGazeChanceFactor`
-* Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
-* Returns: `1f`
-
-```csharp
-/// <summary>
-/// Double the chance of sky-gazing.
-/// </summary>
-public override float SkyGazeChanceFactor(Map map)
-{
-  return 2f;
-}
-```
-***
-
-## `SkyGazeJoyGainFactor`
-* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
-* Returns: `1f`
-
-```csharp
-/// <summary>
-/// Reduce the amount of joy gained from sky-gazing by half.
-/// </summary>
-public override float SkyGazeJoyGainFactor(Map map)
-{
-  return 0.5f;
-}
-```
-***
-
-## `TemperatureOffset`
-* Returns the temperature change caused by the game condition for all maps.
-* Returns: `0f`
-
-```csharp
-/// <summary>
-/// Adjust the temperature of all affected maps by +10 degrees Fahrenheit.
-/// Apply the change slowly over the duration of TransitionTicks.
-/// </summary>
-public override float TemperatureOffset()
-{
-  return GameConditionUtility.LerpInOutValue(this, TransitionTicks, 10f);
-}
-```
-***
-
-## `SkyTargetLerpFactor`
-* Determines how strongly the condition affects the sky’s visual appearance.
-* Returns: `0f`
-
-```csharp
-/// <summary>
-/// Smoothly transition from the current SkyTarget to the one set by this instance. 
-/// Apply over the duration of TransitionTicks.
-/// </summary>
-public override float SkyTargetLerpFactor(Map map)
-{
-  return GameConditionUtility.LerpInOutValue(this, TransitionTicks);
-}
-```
-***
-
-## `SkyTarget`
-* Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
-* Returns: `null`
-
-```csharp
-/// <summary>
-/// Set a custom sky effect with red and blue tones.
-/// </summary>
-public override SkyTarget? SkyTarget(Map map)
-{
-  return new SkyTarget(0.7f, new SkyColorSet(Color.red, Color.blue, Color.black, 1f), 1f);
-}
-```
-***
-
-## `AnimalDensityFactor`
-* Returns a multiplier that affects the density of wild animals on the map.
-* Returns: `1f`
-
-```csharp
-/// <summary>
-/// Reduce animal density by 80%.
-/// </summary>
-public override float AnimalDensityFactor(Map map)
-{
-  return 0.2f;
-}
-```
-***
-
 ## `PlantDensityFactor`
 * Returns a multiplier that affects the density of plants on the map.
 * Returns: `1f`
@@ -273,82 +254,6 @@ public override float AnimalDensityFactor(Map map)
 public override float PlantDensityFactor(Map map)
 {
   return 0.5f;
-}
-```
-***
-
-## `AllowEnjoyableOutsideNow`
-* Determines whether pawns consider it safe or enjoyable to be outdoors.
-* Returns: `true`
-
-```csharp
-/// <summary>
-/// Don't allow enjoyable outside activities when it's raining.
-/// </summary>
-public override bool AllowEnjoyableOutsideNow(Map map)
-{
-  if (map.weatherManager.curWeather == WeatherDefOf.Rain)
-  {
-    return false;
-  }
-
-  return true;
-}
-```
-***
-
-## `SkyOverlays`
-* Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
-* Returns: `null`
-
-```csharp
-/// <summary>
-/// Add a fog overlay to the sky.
-/// </summary>
-public override List<SkyOverlay> SkyOverlays(Map map)
-{
-  return new List<SkyOverlay> 
-  { 
-    new WeatherOverlay_Fog() 
-  };
-}
-```
-***
-
-## `DoCellSteadyEffects`
-* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
-* Returns: `void`
-
-```csharp
-/// <summary>
-/// Clear the roof at every cell if the cell is roofed.
-/// </summary>
-public override void DoCellSteadyEffects(IntVec3 c, Map map)
-{
-  if (c.IsValid && c.Roofed(map))
-  {
-    map.roofGrid.SetRoof(c, RoofDefOf.Clear);
-  }
-}
-```
-***
-
-## `ForcedWeather`
-* Specifies if a `WeatherDef` should be enforced on the map during this condition.
-* Returns: `null`
-
-```csharp
-/// <summary>
-/// Change the weather to clear if it isn't already.
-/// </summary>
-public override WeatherDef ForcedWeather()
-{
-  if (gameConditionManager.ownerMap.weatherManager.curWeather != WeatherDefOf.Clear)
-  {
-    return WeatherDefOf.Clear;
-  }
-
-  return null;
 }
 ```
 ***
@@ -385,3 +290,98 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
   Duration = Rand.RangeInclusive(60000, 120000);
 }
 ```
+
+## `SkyGazeChanceFactor`
+* Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
+* Returns: `1f`
+
+```csharp
+/// <summary>
+/// Double the chance of sky-gazing.
+/// </summary>
+public override float SkyGazeChanceFactor(Map map)
+{
+  return 2f;
+}
+```
+***
+
+## `SkyGazeJoyGainFactor`
+* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
+* Returns: `1f`
+
+```csharp
+/// <summary>
+/// Reduce the amount of joy gained from sky-gazing by half.
+/// </summary>
+public override float SkyGazeJoyGainFactor(Map map)
+{
+  return 0.5f;
+}
+```
+***
+
+## `SkyOverlays`
+* Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
+* Returns: `null`
+
+```csharp
+/// <summary>
+/// Add a fog overlay to the sky.
+/// </summary>
+public override List<SkyOverlay> SkyOverlays(Map map)
+{
+  return new List<SkyOverlay> 
+  { 
+    new WeatherOverlay_Fog() 
+  };
+}
+```
+***
+
+## `SkyTarget`
+* Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
+* Returns: `null`
+
+```csharp
+/// <summary>
+/// Set a custom sky effect with red and blue tones.
+/// </summary>
+public override SkyTarget? SkyTarget(Map map)
+{
+  return new SkyTarget(0.7f, new SkyColorSet(Color.red, Color.blue, Color.black, 1f), 1f);
+}
+```
+***
+
+## `SkyTargetLerpFactor`
+* Determines how strongly the condition affects the sky’s visual appearance.
+* Returns: `0f`
+
+```csharp
+/// <summary>
+/// Smoothly transition from the current SkyTarget to the one set by this instance. 
+/// Apply over the duration of TransitionTicks.
+/// </summary>
+public override float SkyTargetLerpFactor(Map map)
+{
+  return GameConditionUtility.LerpInOutValue(this, TransitionTicks);
+}
+```
+***
+
+## `TemperatureOffset`
+* Returns the temperature change caused by the game condition for all maps.
+* Returns: `0f`
+
+```csharp
+/// <summary>
+/// Adjust the temperature of all affected maps by +10 degrees Fahrenheit.
+/// Apply the change slowly over the duration of TransitionTicks.
+/// </summary>
+public override float TemperatureOffset()
+{
+  return GameConditionUtility.LerpInOutValue(this, TransitionTicks, 10f);
+}
+```
+***
