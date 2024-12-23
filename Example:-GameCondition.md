@@ -2,6 +2,7 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 
 ***
 
+
 # [ Fields ]
 | Name | Type | Description |
 | --- | --- | --- |
@@ -21,6 +22,8 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | `uniqueID` | `int` | the condition's unique, numeric identifier. |
 ***
 
+
+
 # [ Properties ]
 | Name | Type | Description |
 | --- | --- | --- |
@@ -39,6 +42,8 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 | `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
 ***
 
+
+
 # [ Members ]
 ## `CanApplyOnMap`
 * Determines if the condition can be applied to a specific map.
@@ -54,6 +59,8 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 * Checks if this condition is suppressed or hidden due to another active condition on the map.
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 ***
+
+
 
 # [ Members | virtual ]
 ## `ExposeData`
