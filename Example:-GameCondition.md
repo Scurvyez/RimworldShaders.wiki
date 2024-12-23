@@ -64,7 +64,17 @@ public override void ExposeData()
 ```csharp
 public override void GameConditionTick()
 {
-  
+  if (Find.TickManager.TicksGame % 2000 != 0) return;
+  foreach (Map map in AffectedMaps)
+  {
+    foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+    {
+      if (!pawn.Dead && pawn.Spawned)
+      {
+        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 1f)); // Deals 1 burn damage to all pawns every 2,000 ticks.
+      }
+    }
+  }
 }
 ```
 ***
