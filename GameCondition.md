@@ -13,7 +13,7 @@ private List<Map> cachedAffectedMaps = new List<Map>();
 ```
 > Namespace: RimWorld<br/>
 > Assembly: Assembly-CSharp.dll<br/>
-> Value: `List<Map>`
+> Field Value: `List<Map>`
 * Cached list of maps affected by the condition.
 ***
 
@@ -22,7 +22,8 @@ private List<Map> cachedAffectedMaps = new List<Map>();
 private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `List<Map>`
 * Cached list of maps checked to determine affected maps.
 ***
 
@@ -31,7 +32,8 @@ private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 public Thing conditionCauser;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `Thing`
 * The `Thing` that caused the condition.
 ***
 
@@ -40,7 +42,8 @@ public Thing conditionCauser;
 public GameConditionDef def;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `GameConditionDef`
 * The `GameConditionDef` containing static data about this condition.
 ***
 
@@ -49,7 +52,8 @@ public GameConditionDef def;
 public int uniqueID = -1;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `int`
 * The duration, in ticks, for which the condition will last.
 ***
 
@@ -58,7 +62,8 @@ public int uniqueID = -1;
 public bool forceDisplayAsDuration;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `bool`
 * Whether to force the display of the condition's duration, even if it's permanent.
 ***
 
@@ -67,7 +72,8 @@ public bool forceDisplayAsDuration;
 public GameConditionManager gameConditionManager;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `GameConditionManager`
 * The `GameConditionManager` responsible for handling the condition.
 ***
 
@@ -76,7 +82,8 @@ public GameConditionManager gameConditionManager;
 private bool permanent;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `bool`
 * Indicates whether the condition is permanent.
 ***
 
@@ -85,7 +92,8 @@ private bool permanent;
 public PsychicRitualDef psychicRitualDef;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `PsychicRitualDef`
 * The `PsychicRitualDef` associated with the condition, if any.
 ***
 
@@ -94,7 +102,8 @@ public PsychicRitualDef psychicRitualDef;
 public Quest quest;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `Quest`
 * The `Quest` associated with the condition, if any.
 ***
 
@@ -103,7 +112,8 @@ public Quest quest;
 public int startTick;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `int`
 * The game tick at which the condition was first triggered.
 ***
 
@@ -112,7 +122,8 @@ public int startTick;
 public bool suppressEndMessage;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `bool`
 * Whether to suppress the condition's ending message.
 ***
 
@@ -121,7 +132,8 @@ public bool suppressEndMessage;
 private static List<GameConditionManager> tmpGameConditionManagers = new List<GameConditionManager>();
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `List<GameConditionManager>`
 * Temporary list of `GameConditionManager`'s to reduce allocations during calculations.
 ***
 
@@ -130,7 +142,8 @@ private static List<GameConditionManager> tmpGameConditionManagers = new List<Ga
 public int uniqueID = -1;
 ```
 > Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
+> Assembly: Assembly-CSharp.dll<br/>
+> Field Value: `int`
 * The condition's unique, numeric identifier.
 <br/>
 <br/>
