@@ -4,23 +4,6 @@
 
 
 # [ Fields ]
-| Name | Type | Description |
-| --- | --- | --- |
-| `cachedAffectedMaps` | `List<Map>` | Cached list of maps affected by the condition. |
-| `cachedAffectedMapsForMaps` | `List<Map>` | Cached list of maps checked to determine affected maps. |
-| `conditionCauser` | `Thing` | The `Thing` that caused the condition. |
-| `def` | `GameConditionDef` | The `GameConditionDef` containing static data about this condition. |
-| `duration` | `int` | The duration, in ticks, for which the condition will last. |
-| `forceDisplayAsDuration` | `bool` | Whether to force the display of the condition's duration, even if it's permanent. |
-| `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling the condition. |
-| `permanent` | `bool` | Indicates whether the condition is permanent. |
-| `psychicRitualDef` | `PsychicRitualDef` | The `PsychicRitualDef` associated with the condition, if any. |
-| `quest` | `Quest` | The `Quest` associated with the condition, if any. |
-| `startTick` | `int` | The game tick at which the condition was first triggered. |
-| `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
-| `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
-| `uniqueID` | `int` | The condition's unique, numeric identifier. |
-
 ## `cachedAffectedMaps`
 ```cs
 private List<Map> cachedAffectedMaps = new List<Map>();
