@@ -5,21 +5,20 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 # [ Fields ]
 | Name | Type | Description |
 | --- | --- | --- |
-| `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling the condition. |
-| `conditionCauser` | `Thing` | The `Thing` that caused the condition. |
-| `def` | `GameConditionDef` | The `GameConditionDef` containing static data about this condition. |
-| `uniqueID` | `int` | the condition's unique, numeric identifier. |
-| `startTick` | `int` | The game tick at which the condition was first triggered. |
-| `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
-| `duration` | `int` | The duration, in ticks, for which the condition will last. |
-| `permanent` | `bool` | Indicates whether the condition is permanent. |
-| `forceDisplayAsDuration` | `bool` | Whether to force the display of the condition's duration, even if it's permanent. |
 | `cachedAffectedMaps` | `List<Map>` | Cached list of maps affected by the condition. |
 | `cachedAffectedMapsForMaps` | `List<Map>` | Cached list of maps checked to determine affected maps. |
-| `quest` | `Quest` | The `Quest` associated with the condition, if any. |
+| `conditionCauser` | `Thing` | The `Thing` that caused the condition. |
+| `def` | `GameConditionDef` | The `GameConditionDef` containing static data about this condition. |
+| `duration` | `int` | The duration, in ticks, for which the condition will last. |
+| `forceDisplayAsDuration` | `bool` | Whether to force the display of the condition's duration, even if it's permanent. |
+| `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling the condition. |
+| `permanent` | `bool` | Indicates whether the condition is permanent. |
 | `psychicRitualDef` | `PsychicRitualDef` | The `PsychicRitualDef` associated with the condition, if any. |
+| `quest` | `Quest` | The `Quest` associated with the condition, if any. |
+| `startTick` | `int` | The game tick at which the condition was first triggered. |
+| `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
-
+| `uniqueID` | `int` | the condition's unique, numeric identifier. |
 ***
 
 # [ Properties ]
