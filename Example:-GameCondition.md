@@ -5,19 +5,19 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 # Fields
 | Name | Type | Description |
 | --- | --- | --- |
-| `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling this condition. |
-| `conditionCauser` | `Thing` | The `Thing` that caused this condition. |
+| `gameConditionManager` | `GameConditionManager` | The `GameConditionManager` responsible for handling the condition. |
+| `conditionCauser` | `Thing` | The `Thing` that caused the condition. |
 | `def` | `GameConditionDef` | The `GameConditionDef` containing static data about this condition. |
-| `uniqueID` | `int` | This condition's unique, numeric identifier. |
-| `startTick` | `int` | The game tick at which this condition was first triggered. |
-| `suppressEndMessage` | `bool` | Whether to suppress this condition's ending message. |
-| `duration` | `int` | The duration, in ticks, for which this condition will last. |
-| `permanent` | `bool` | Indicates whether this condition is permanent. |
-| `forceDisplayAsDuration` | `bool` | Whether to force the display of this condition's duration, even if it's permanent. |
-| `cachedAffectedMaps` | `List<Map>` | Cached list of maps affected by this condition. |
+| `uniqueID` | `int` | the condition's unique, numeric identifier. |
+| `startTick` | `int` | The game tick at which the condition was first triggered. |
+| `suppressEndMessage` | `bool` | Whether to suppress the condition's ending message. |
+| `duration` | `int` | The duration, in ticks, for which the condition will last. |
+| `permanent` | `bool` | Indicates whether the condition is permanent. |
+| `forceDisplayAsDuration` | `bool` | Whether to force the display of the condition's duration, even if it's permanent. |
+| `cachedAffectedMaps` | `List<Map>` | Cached list of maps affected by the condition. |
 | `cachedAffectedMapsForMaps` | `List<Map>` | Cached list of maps checked to determine affected maps. |
-| `quest` | `Quest` | The `Quest` associated with this condition, if any. |
-| `psychicRitualDef` | `PsychicRitualDef` | The `PsychicRitualDef` associated with this condition, if any. |
+| `quest` | `Quest` | The `Quest` associated with the condition, if any. |
+| `psychicRitualDef` | `PsychicRitualDef` | The `PsychicRitualDef` associated with the condition, if any. |
 | `tmpGameConditionManagers` | `List<GameConditionManager>` | Temporary list of `GameConditionManager`'s to reduce allocations during calculations. |
 
 ***
@@ -25,19 +25,19 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 # Properties
 | Name | Type | Description |
 | --- | --- | --- |
-| `Label` | `string` | The label of this condition. |
-| `LabelCap` | `string` | The capitalized version of this Label. |
-| `LetterText` | `string` | The text of the notification or letter associated with this condition. |
-| `Expired` | `bool` | Indicates whether this condition has expired based on the current game tick and its duration. |
-| `ElectricityDisabled` | `bool` | Indicates whether this condition disables electricity on the map. |
-| `TicksPassed` | `int` |  The number of game ticks that have passed since this condition started. |
-| `Description` | `string` | The description of this condition. |
-| `TransitionTicks` | `int` | The number of ticks it takes for this condition to transition (e.g., fade in or out). |
-| `TicksLeft` | `int` | The number of ticks remaining before this condition expires. Logs an error if accessed for a permanent condition. |
-| `Permanent` | `bool` | Indicates whether this condition is permanent. Permanent conditions have no duration and don’t expire. |
-| `Duration` | `int` | The duration of this condition in ticks. Logs an error if accessed for a permanent condition. |
-| `TooltipString` | `string` | A string providing detailed information about this condition, including its label, start time, duration, and description, formatted for tooltips. |
-| `AffectedMaps` | `List<Map>` | A list of all maps affected by this condition, including the owning map and any child maps. |
+| `Label` | `string` | The label of the condition. |
+| `LabelCap` | `string` | The capitalized version of the Label. |
+| `LetterText` | `string` | The text of the notification or letter associated with the condition. |
+| `Expired` | `bool` | Indicates whether the condition has expired based on the current game tick and its duration. |
+| `ElectricityDisabled` | `bool` | Indicates whether the condition disables electricity on the map. |
+| `TicksPassed` | `int` |  The number of game ticks that have passed since the condition started. |
+| `Description` | `string` | The description of the condition. |
+| `TransitionTicks` | `int` | The number of ticks it takes for the condition to transition (e.g., fade in or out). |
+| `TicksLeft` | `int` | The number of ticks remaining before the condition expires. Logs an error if accessed for a permanent condition. |
+| `Permanent` | `bool` | Indicates whether the condition is permanent. Permanent conditions have no duration and don’t expire. |
+| `Duration` | `int` | The duration of the condition in ticks. Logs an error if accessed for a permanent condition. |
+| `TooltipString` | `string` | A string providing detailed information about the condition, including its label, start time, duration, and description, formatted for tooltips. |
+| `AffectedMaps` | `List<Map>` | A list of all maps affected by the condition, including the owning map and any child maps. |
 
 ***
 
@@ -69,68 +69,83 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `ExposeData`
-* Handles serialization and deserialization of this condition’s data.
-* Ensures this condition's state is saved and loaded correctly when saving and loading between games.
+* Handles serialization and deserialization of the condition’s data.
+* Ensures the condition's state is saved and loaded correctly when saving and loading between games.
+* Returns: `void`
 ***
 
 ## `GameConditionTick`
 * Called once per game tick.
-* Use to implement per-tick logic for this condition (e.g., reducing duration, applying effects).
+* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
+* Returns: `void`
 ***
 
 ## `GameConditionDraw`
 * Called once per frame.
 * Use to render custom overlays or effects on the map.
+* Returns: `void`
 ***
 
 ## `Init`
-* Initializes this condition after it is created or loaded.
+* Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
+* Returns: `void`
 ***
 
 ## `End`
-* Called by the active `GameConditionManager` to run any additional logic when this condition is removed from the list of active conditions.
+* Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
+* Returns: `void`
 ***
 
 ## `SkyGazeChanceFactor`
-* A multiplier used to determine the chance that pawns will engage in sky-gazing recreation.
+* Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
+* Returns: `1f`
 ***
 
 ## `SkyGazeJoyGainFactor`
-* 
+* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
+* Returns: `1f`
 ***
 
 ## `TemperatureOffset`
-* 
+* Returns the temperature change on the map caused by the game condition.
+* Returns: `0f`
 ***
 
 ## `SkyTargetLerpFactor`
-* 
+* Determines how strongly the condition affects the sky’s visual appearance.
+* Returns: `0f`
 ***
 
 ## `SkyTarget`
-* 
+* Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
+* Returns: `null`
 ***
 
 ## `AnimalDensityFactor`
-* 
+* Returns a multiplier that affects the density of wild animals on the map.
+* Returns: `1f`
 ***
 
 ## `PlantDensityFactor`
-* 
+* Returns a multiplier that affects the density of plants on the map.
+* Returns: `1f`
 ***
 
 ## `AllowEnjoyableOutsideNow`
-* 
+* Determines whether pawns consider it safe or enjoyable to be outdoors.
+* Returns: `true`
 ***
 
 ## `SkyOverlays`
-* 
+* Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
+* Returns: `null`
 ***
 
 ## `DoCellSteadyEffects`
-* 
+* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
+* Returns: `void`
 ***
 
 ## `ForcedWeather`
