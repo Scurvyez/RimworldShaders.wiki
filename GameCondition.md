@@ -25,10 +25,84 @@
 ```cs
 private List<Map> cachedAffectedMaps = new List<Map>();
 ```
-* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 ***
 
+## `cachedAffectedMapsForMaps`
+```cs
+private List<Map> cachedAffectedMapsForMaps = new List<Map>();
+```
+***
 
+## `conditionCauser`
+```cs
+public Thing conditionCauser;
+```
+***
+
+## `def`
+```cs
+public GameConditionDef def;
+```
+***
+
+## `duration`
+```cs
+public int uniqueID = -1;
+```
+***
+
+## `forceDisplayAsDuration`
+```cs
+public bool forceDisplayAsDuration;
+```
+***
+
+## `gameConditionManager`
+```cs
+public GameConditionManager gameConditionManager;
+```
+***
+
+## `permanent`
+```cs
+private bool permanent;
+```
+***
+
+## `psychicRitualDef`
+```cs
+public PsychicRitualDef psychicRitualDef;
+```
+***
+
+## `quest`
+```cs
+public Quest quest;
+```
+***
+
+## `startTick`
+```cs
+public int startTick;
+```
+***
+
+## `suppressEndMessage`
+```cs
+public bool suppressEndMessage;
+```
+***
+
+## `tmpGameConditionManagers`
+```cs
+private static List<GameConditionManager> tmpGameConditionManagers = new List<GameConditionManager>();
+```
+***
+
+## `uniqueID`
+```cs
+public int uniqueID = -1;
+```
 ***
 
 
