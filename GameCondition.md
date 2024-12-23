@@ -325,6 +325,8 @@ public bool CanApplyOnMap(Map map)
 ```cs
 public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 ```
+> Namespace: RimWorld<br/>
+> Assembly: Assembly-CSharp.dll
 * Returns: `void`
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 
