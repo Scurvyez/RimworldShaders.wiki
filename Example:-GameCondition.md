@@ -69,13 +69,13 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `ExposeData`
-* Handles serialization and deserialization of the game condition’s data.
-* Ensures the condition's state is saved and loaded correctly when saving and loading between games.
+* Handles serialization and deserialization of this condition’s data.
+* Ensures this condition's state is saved and loaded correctly when saving and loading between games.
 ***
 
 ## `GameConditionTick`
 * Called once per game tick.
-* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
+* Use to implement per-tick logic for this condition (e.g., reducing duration, applying effects).
 ***
 
 ## `GameConditionDraw`
@@ -94,63 +94,64 @@ Class **GameCondition** inherits **_IExposable_**, **_ILoadReferenceable_**
 ***
 
 ## `SkyGazeChanceFactor`
-
+* 
 ***
 
 ## `SkyGazeJoyGainFactor`
-
+* 
 ***
 
 ## `TemperatureOffset`
-
+* 
 ***
 
 ## `SkyTargetLerpFactor`
-
+* 
 ***
 
 ## `SkyTarget`
-
+* 
 ***
 
 ## `AnimalDensityFactor`
-
+* 
 ***
 
 ## `PlantDensityFactor`
-
+* 
 ***
 
 ## `AllowEnjoyableOutsideNow`
-
+* 
 ***
 
 ## `SkyOverlays`
-
+* 
 ***
 
 ## `DoCellSteadyEffects`
-
+* 
 ***
 
 ## `ForcedWeather`
-
+* 
 ***
 
 ## `PostMake`
-
+* 
 ***
 
 ## `RandomizeSettings`
-
+* 
 ***
 
 ## `CanApplyOnMap`
-
+* 
 ***
 
 ## `HiddenByOtherCondition`
-
+* 
 ***
 
 ## `GetUniqueLoadID`
+* 
