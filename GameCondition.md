@@ -25,84 +25,98 @@
 ```cs
 private List<Map> cachedAffectedMaps = new List<Map>();
 ```
+* Cached list of maps affected by the condition.
 ***
 
 ## `cachedAffectedMapsForMaps`
 ```cs
 private List<Map> cachedAffectedMapsForMaps = new List<Map>();
 ```
+* Cached list of maps checked to determine affected maps.
 ***
 
 ## `conditionCauser`
 ```cs
 public Thing conditionCauser;
 ```
+* The `Thing` that caused the condition.
 ***
 
 ## `def`
 ```cs
 public GameConditionDef def;
 ```
+* The `GameConditionDef` containing static data about this condition.
 ***
 
 ## `duration`
 ```cs
 public int uniqueID = -1;
 ```
+* The duration, in ticks, for which the condition will last.
 ***
 
 ## `forceDisplayAsDuration`
 ```cs
 public bool forceDisplayAsDuration;
 ```
+* Whether to force the display of the condition's duration, even if it's permanent.
 ***
 
 ## `gameConditionManager`
 ```cs
 public GameConditionManager gameConditionManager;
 ```
+* The `GameConditionManager` responsible for handling the condition.
 ***
 
 ## `permanent`
 ```cs
 private bool permanent;
 ```
+* Indicates whether the condition is permanent.
 ***
 
 ## `psychicRitualDef`
 ```cs
 public PsychicRitualDef psychicRitualDef;
 ```
+* The `PsychicRitualDef` associated with the condition, if any.
 ***
 
 ## `quest`
 ```cs
 public Quest quest;
 ```
+* The `Quest` associated with the condition, if any.
 ***
 
 ## `startTick`
 ```cs
 public int startTick;
 ```
+* The game tick at which the condition was first triggered.
 ***
 
 ## `suppressEndMessage`
 ```cs
 public bool suppressEndMessage;
 ```
+* Whether to suppress the condition's ending message.
 ***
 
 ## `tmpGameConditionManagers`
 ```cs
 private static List<GameConditionManager> tmpGameConditionManagers = new List<GameConditionManager>();
 ```
+* Temporary list of `GameConditionManager`'s to reduce allocations during calculations.
 ***
 
 ## `uniqueID`
 ```cs
 public int uniqueID = -1;
 ```
+* The condition's unique, numeric identifier.
 ***
 
 
