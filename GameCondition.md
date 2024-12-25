@@ -256,6 +256,7 @@ public virtual float AnimalDensityFactor(Map map)
 * Returns: `1f`
 * Determines a multiplier that affects the density of wild animals on the map.
 
+**Example:**
 ```cs
 /// <summary>
 /// Reduce animal density by 80%.
@@ -281,6 +282,7 @@ public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 * Returns: `void`
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 
+**Example:**
 ```cs
 /// <summary>
 /// Clear the roof at every cell if the cell is roofed.
@@ -303,13 +305,13 @@ public virtual void End()
 * Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 
+**Example:**
 ```cs
 /// <summary>
 /// Display a message in the top left of the screen when the condition ends, if it does.
 /// </summary>
 public override void End()
 {
-  base.End();
   Messages.Message("The blood moon has ended.", MessageTypeDefOf.PositiveEvent);
 }
 ```
@@ -323,6 +325,7 @@ public virtual void ExposeData()
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 
+**Example:**
 ```cs
 /// <summary>
 /// Save a new temperature offset value which may change across save states.
@@ -342,6 +345,7 @@ public virtual WeatherDef ForcedWeather()
 * Returns: `null`
 * Specifies if a `WeatherDef` should be enforced on the map during this condition.
 
+**Example:**
 ```cs
 /// <summary>
 /// Change the weather to clear if it isn't already.
@@ -366,6 +370,7 @@ public virtual void GameConditionDraw(Map map)
 * Called once per frame while condition is active.
 * Use to render custom overlays or effects on the map.
 
+**Example:**
 ```cs
 /// <summary>
 /// Highlight all cells with a specific terrain type.
@@ -399,13 +404,16 @@ public virtual void GameConditionTick()
 * Called once per game tick while the condition is active.
 * Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
 
+**Example:**
 ```cs
 /// <summary>
 /// Deal 1 burn damage to all pawns every 2,000 ticks.
 /// </summary>
 public override void GameConditionTick()
 {
-  if (Find.TickManager.TicksGame % 2000 != 0) return;
+  if (Find.TickManager.TicksGame % 2000 != 0) 
+    return;
+
   foreach (Map map in AffectedMaps)
   {
     foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
@@ -431,8 +439,6 @@ public string GetUniqueLoadID()
 ```cs
 public bool HiddenByOtherCondition(Map map)
 ```
-> Namespace: RimWorld<br/>
-> Assembly: Assembly-CSharp.dll
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 * Checks if this condition is suppressed or hidden due to another active condition on the map.
 
@@ -444,13 +450,13 @@ public virtual void Init()
 * Initializes the condition after it is created or loaded.
 * Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
 
+**Example:**
 ```cs
 /// <summary>
 /// Display a message in the top left of the screen when the condition starts.
 /// </summary>
 public override void Init()
 {
-  base.Init();
   Messages.Message("A strange blood moon has begun!", MessageTypeDefOf.NegativeEvent);
 }
 ```
@@ -463,6 +469,7 @@ public virtual float PlantDensityFactor(Map map)
 * Returns: `1f`
 * Determines a multiplier that affects the density of plants on the map.
 
+**Example:**
 ```cs
 /// <summary>
 /// Reduce plant density by 50%.
@@ -483,13 +490,13 @@ public virtual void PostMake()
 * Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
 * Use to initialize additional fields or perform setup tasks specific to the condition.
 
+**Example:**
 ```cs
 /// <summary>
 /// Log the condition's unique ID value once it has been created.
 /// </summary>
 public override void PostMake()
 {
-  base.PostMake();
   Log.Message("Initialized with ID: " + uniqueID);
 }
 ```
@@ -503,6 +510,7 @@ public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtra
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
 
+**Example:**
 ```cs
 /// <summary>
 /// Set a random duration for the condition between 1 and 2 in-game days.
@@ -520,6 +528,7 @@ public virtual float SkyGazeChanceFactor(Map map)
 * Returns: `1f`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 
+**Example:**
 ```cs
 /// <summary>
 /// Double the chance of sky-gazing.
@@ -538,6 +547,7 @@ public virtual float SkyGazeJoyGainFactor(Map map)
 * Returns: `1f`
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 
+**Example:**
 ```cs
 /// <summary>
 /// Reduce the amount of joy gained from sky-gazing by half.
@@ -556,6 +566,7 @@ public virtual List<SkyOverlay> SkyOverlays(Map map)
 * Returns: `null`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 
+**Example:**
 ```cs
 /// <summary>
 /// Add a fog overlay to the sky.
@@ -577,6 +588,7 @@ public virtual SkyTarget? SkyTarget(Map map)
 * Returns: `null`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 
+**Example:**
 ```cs
 /// <summary>
 /// Set a custom sky effect with red and blue tones.
@@ -595,6 +607,7 @@ public virtual float SkyTargetLerpFactor(Map map)
 * Returns: `0f`
 * Determines how strongly the condition affects the sky’s visual appearance.
 
+**Example:**
 ```cs
 /// <summary>
 /// Smoothly transition from the current SkyTarget to the one set by this instance. 
@@ -614,6 +627,7 @@ public virtual float TemperatureOffset()
 * Returns: `0f`
 * Returns the temperature change caused by the game condition for all maps.
 
+**Example:**
 ```cs
 /// <summary>
 /// Adjust the temperature of all affected maps by +10 degrees Fahrenheit.
