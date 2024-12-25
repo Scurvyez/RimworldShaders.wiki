@@ -117,7 +117,6 @@ public int uniqueID = -1;
 > Field Value: `int`
 * The condition's unique, numeric identifier.
 <br/>
-<br/>
 
 
 
@@ -219,7 +218,6 @@ public virtual int TransitionTicks { get; }
 ```
 * The number of ticks it takes for the condition to transition (e.g., fade in or out).
 <br/>
-<br/>
 
 
 
@@ -228,7 +226,8 @@ public virtual int TransitionTicks { get; }
 ```cs
 public virtual bool AllowEnjoyableOutsideNow(Map map)
 ```
-* Returns: `true`
+> Parameters: `Map`<br/>
+> Returns: `true`
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
 
 **Example:**
@@ -252,6 +251,7 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 ```cs
 public virtual float AnimalDensityFactor(Map map)
 ```
+* Parameters: `Map`
 * Returns: `1f`
 * Determines a multiplier that affects the density of wild animals on the map.
 
@@ -271,6 +271,7 @@ public override float AnimalDensityFactor(Map map)
 ```cs
 public bool CanApplyOnMap(Map map)
 ```
+* Parameters: `Map`
 * Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 * Determines if the condition can be applied to a specific map.
 
@@ -278,6 +279,7 @@ public bool CanApplyOnMap(Map map)
 ```cs
 public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 ```
+* Parameters: `IntVec3`, `Map`
 * Returns: `void`
 * Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
 
@@ -365,6 +367,7 @@ public override WeatherDef ForcedWeather()
 ```cs
 public virtual void GameConditionDraw(Map map)
 ```
+* Parameters: `Map`
 * Returns: `void`
 * Called once per frame while condition is active.
 * Use to render custom overlays or effects on the map.
@@ -465,6 +468,7 @@ public override void Init()
 ```cs
 public virtual float PlantDensityFactor(Map map)
 ```
+* Parameters: `Map`
 * Returns: `1f`
 * Determines a multiplier that affects the density of plants on the map.
 
@@ -505,6 +509,7 @@ public override void PostMake()
 ```cs
 public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 ```
+* Parameters: `float`, `Map`, `List<Rule>`, Dictionary<string, string>`
 * Returns: `void`
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
@@ -524,6 +529,7 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 ```cs
 public virtual float SkyGazeChanceFactor(Map map)
 ```
+* Parameters: `Map`
 * Returns: `1f`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 
@@ -543,6 +549,7 @@ public override float SkyGazeChanceFactor(Map map)
 ```cs
 public virtual float SkyGazeJoyGainFactor(Map map)
 ```
+* Parameters: `Map`
 * Returns: `1f`
 * Determines a multiplier for how much joy pawns gain from sky-gazing activities.
 
@@ -562,6 +569,7 @@ public override float SkyGazeJoyGainFactor(Map map)
 ```cs
 public virtual List<SkyOverlay> SkyOverlays(Map map)
 ```
+* Parameters: `Map`
 * Returns: `null`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 
@@ -584,6 +592,7 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 ```cs
 public virtual SkyTarget? SkyTarget(Map map)
 ```
+* Parameters: `Map`
 * Returns: `null`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 
@@ -603,6 +612,7 @@ public override SkyTarget? SkyTarget(Map map)
 ```cs
 public virtual float SkyTargetLerpFactor(Map map)
 ```
+* Parameters: `Map`
 * Returns: `0f`
 * Determines how strongly the condition affects the sky’s visual appearance.
 
