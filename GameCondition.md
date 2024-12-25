@@ -454,6 +454,7 @@ public string GetUniqueLoadID()
 ```cs
 public bool HiddenByOtherCondition(Map map)
 ```
+> Parameters: `Map`<br/>
 * Returns: `false`, unless another condition listed in `def.silencedByConditions` is active.
 * Checks if this condition is suppressed or hidden due to another active condition on the map.
 
