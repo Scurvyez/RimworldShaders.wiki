@@ -251,9 +251,9 @@ public override bool AllowEnjoyableOutsideNow(Map map)
 ```cs
 public virtual float AnimalDensityFactor(Map map)
 ```
-* Parameters: `Map`
-* Returns: `1f`
-* Determines a multiplier that affects the density of wild animals on the map.
+> Parameters: `Map`<br/>
+> Returns: `1f`
+* A multiplier that affects the density of wild animals on the map.
 
 **Example:**
 ```cs
@@ -271,17 +271,17 @@ public override float AnimalDensityFactor(Map map)
 ```cs
 public bool CanApplyOnMap(Map map)
 ```
-* Parameters: `Map`
-* Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
+> Parameters: `Map`<br/>
+> Returns: `true`, unless the map is underground (`map.generatorDef.isUnderground`) and the condition does not allow it (`def.allowUnderground == false`).
 * Determines if the condition can be applied to a specific map.
 
 ## `DoCellSteadyEffects`
 ```cs
 public virtual void DoCellSteadyEffects(IntVec3 c, Map map)
 ```
-* Parameters: `IntVec3`, `Map`
-* Returns: `void`
-* Applies effects to individual map cells on a steady basis, such as damaging items or pawns.
+> Parameters: `IntVec3`, `Map`<br/>
+> Returns: `void`
+* Applies effects to individual map cells or things in those cells on a per-tick basis, such as damaging items or pawns.
 
 **Example:**
 ```cs
@@ -292,7 +292,7 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 {
   if (c.IsValid && c.Roofed(map))
   {
-    map.roofGrid.SetRoof(c, RoofDefOf.Clear);
+    map.roofGrid.SetRoof(c, null);
   }
 }
 ```
@@ -302,18 +302,22 @@ public override void DoCellSteadyEffects(IntVec3 c, Map map)
 ```cs
 public virtual void End()
 ```
-* Returns: `void`
-* Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the list of active conditions.
+> Returns: `void`
+* Called by the active `GameConditionManager` to run any additional logic when the condition is removed from the current game's list of active conditions.
 * Use to send messages on condition removal, update states, or perform other condition removal tasks.
 
 **Example:**
 ```cs
 /// <summary>
-/// Display a message in the top left of the screen when the condition ends, if it does.
+/// Ensure the weather switches to the next appropriate weather if this condition forces a different weather.
 /// </summary>
 public override void End()
 {
-  Messages.Message("The blood moon has ended.", MessageTypeDefOf.PositiveEvent);
+  base.End();
+  foreach (Map affectedMap in AffectedMaps)
+  {
+    affectedMap.weatherDecider.StartNextWeather();
+  }
 }
 ```
 ***
@@ -322,19 +326,22 @@ public override void End()
 ```cs
 public virtual void ExposeData()
 ```
-* Returns: `void`
+> Returns: `void`
 * Handles serialization and deserialization of the condition’s data.
 * Ensures the condition's state is saved and loaded correctly when saving and loading between games.
 
 **Example:**
 ```cs
+// flag to play a sound in `GameConditionTick()` if true
+public bool ambientSound;
+
 /// <summary>
-/// Save a new temperature offset value which may change across save states.
+/// Persist the sound state across saving/loading.
 /// </summary>
 public override void ExposeData()
 {
   base.ExposeData();
-  Scribe_Values.Look(ref mapTemperatureOffset, "mapTemperatureOffset", 0f);
+  Scribe_Values.Look(ref ambientSound, "ambientSound", defaultValue: false);
 }
 ```
 ***
@@ -343,7 +350,7 @@ public override void ExposeData()
 ```cs
 public virtual WeatherDef ForcedWeather()
 ```
-* Returns: `null`
+> Returns: `null`
 * Specifies if a `WeatherDef` should be enforced on the map during this condition.
 
 **Example:**
@@ -367,32 +374,38 @@ public override WeatherDef ForcedWeather()
 ```cs
 public virtual void GameConditionDraw(Map map)
 ```
-* Parameters: `Map`
-* Returns: `void`
-* Called once per frame while condition is active.
+> Parameters: `Map`<br/>
+> Returns: `void`
+* Called once per frame while the condition is active.
 * Use to render custom overlays or effects on the map.
 
 **Example:**
 ```cs
+private List<IntVec3> _cellsToHighlight = new List<IntVec3>();
+private Color _highlightColor = Color.green;
+
 /// <summary>
-/// Highlight all cells with a specific terrain type.
+/// Get all cells with shallow water terrain on the owner map.
+/// </summary>
+public override void GameConditionTick()
+{
+  foreach (IntVec3 cell in SingleMap.AllCells)
+  {
+    if (SingleMap.terrainGrid.TerrainAt(cell) == TerrainDefOf.WaterShallow)
+    {
+      _cellsToHighlight.Add(cell);
+    }
+  }
+}
+
+/// <summary>
+/// Highlight all applicable cells.
 /// </summary>
 public override void GameConditionDraw(Map map)
 {
-  TerrainDef desiredTerrain = TerrainDefOf.WaterShallow;
-  List<IntVec3> cellsToHighlight = new List<IntVec3>();
-
-  foreach (IntVec3 cell in map.AllCells)
+  if (_cellsToHighlight.Count > 0)
   {
-    if (map.terrainGrid.TerrainAt(cell) == desiredTerrain)
-    {
-      cellsToHighlight.Add(cell);
-    }
-  }
-
-  if (cellsToHighlight.Count > 0)
-  {
-    GenDraw.DrawFieldEdges(cellsToHighlight, hightlightColor);
+    GenDraw.DrawFieldEdges(_cellsToHighlight, _highlightColor);
   }
 }
 ```
@@ -402,9 +415,9 @@ public override void GameConditionDraw(Map map)
 ```cs
 public virtual void GameConditionTick()
 ```
-* Returns: `void`
+> Returns: `void`
 * Called once per game tick while the condition is active.
-* Use to implement per-tick logic for the condition (e.g., reducing duration, applying effects).
+* Use to implement per-tick, non-rendering/drawing, logic for the condition (e.g., reducing duration, applying effects).
 
 **Example:**
 ```cs
@@ -434,7 +447,7 @@ public override void GameConditionTick()
 ```cs
 public string GetUniqueLoadID()
 ```
-* Returns: `string`, in the format `<TypeName>_<uniqueID>`
+> Returns: `string`, in the format `<TypeName>_<uniqueID>`
 * Generates a unique identifier for saving and loading this condition.
 
 ## `HiddenByOtherCondition`
@@ -448,9 +461,9 @@ public bool HiddenByOtherCondition(Map map)
 ```cs
 public virtual void Init()
 ```
-* Returns: `void`
-* Initializes the condition after it is created or loaded.
-* Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks.
+> Returns: `void`
+* Called by the `GameConditionManager` to register the condition for the current game.
+* Use to send messages on condition initialization, set up initial states, or perform other condition setup tasks such as setting and caching fields.
 
 **Example:**
 ```cs
@@ -468,9 +481,9 @@ public override void Init()
 ```cs
 public virtual float PlantDensityFactor(Map map)
 ```
-* Parameters: `Map`
-* Returns: `1f`
-* Determines a multiplier that affects the density of plants on the map.
+> Parameters: `Map`<br/>
+> Returns: `1f`
+* A multiplier that affects the density of plants on the map.
 
 **Example:**
 ```cs
@@ -488,7 +501,7 @@ public override float PlantDensityFactor(Map map)
 ```cs
 public virtual void PostMake()
 ```
-* Returns: `void`
+> Returns: `void`
 * Runs immediately after the condition is created.
 * Sets the `uniqueID` field for the condition using the `UniqueIDsManager`.
 * Use to initialize additional fields or perform setup tasks specific to the condition.
@@ -509,8 +522,8 @@ public override void PostMake()
 ```cs
 public virtual void RandomizeSettings(float points, Map map, List<Rule> outExtraDescriptionRules, Dictionary<string, string> outExtraDescriptionConstants)
 ```
-* Parameters: `float`, `Map`, `List<Rule>`, Dictionary<string, string>`
-* Returns: `void`
+> Parameters: `float`, `Map`, `List<Rule>`, Dictionary<string, string>`<br/>
+> Returns: `void`
 * Randomizes the condition's settings based on provided parameters like `points` and `map`.
 * Allows setting extra grammar rules or constants for condition descriptions.
 
@@ -529,8 +542,8 @@ public override void RandomizeSettings(float points, Map map, List<Rule> outExtr
 ```cs
 public virtual float SkyGazeChanceFactor(Map map)
 ```
-* Parameters: `Map`
-* Returns: `1f`
+> Parameters: `Map`<br/>
+> Returns: `1f`
 * Determines a multiplier for the chance of pawns engaging in sky-gazing activities (e.g., stargazing).
 
 **Example:**
@@ -549,9 +562,9 @@ public override float SkyGazeChanceFactor(Map map)
 ```cs
 public virtual float SkyGazeJoyGainFactor(Map map)
 ```
-* Parameters: `Map`
-* Returns: `1f`
-* Determines a multiplier for how much joy pawns gain from sky-gazing activities.
+> Parameters: `Map`<br/>
+> Returns: `1f`
+* Determines a multiplier for how much joy pawns gain from sky-gazing recreation.
 
 **Example:**
 ```cs
@@ -569,8 +582,8 @@ public override float SkyGazeJoyGainFactor(Map map)
 ```cs
 public virtual List<SkyOverlay> SkyOverlays(Map map)
 ```
-* Parameters: `Map`
-* Returns: `null`
+> Parameters: `Map`<br/>
+> Returns: `null`
 * Provides a list of `SkyOverlay` objects that visually modify the sky during this game condition.
 
 **Example:**
@@ -592,8 +605,8 @@ public override List<SkyOverlay> SkyOverlays(Map map)
 ```cs
 public virtual SkyTarget? SkyTarget(Map map)
 ```
-* Parameters: `Map`
-* Returns: `null`
+> Parameters: `Map`<br/>
+> Returns: `null`
 * Returns the `SkyTarget` `struct` that defines the sky’s appearance under this game condition.
 
 **Example:**
@@ -612,9 +625,9 @@ public override SkyTarget? SkyTarget(Map map)
 ```cs
 public virtual float SkyTargetLerpFactor(Map map)
 ```
-* Parameters: `Map`
-* Returns: `0f`
-* Determines how strongly the condition affects the sky’s visual appearance.
+> Parameters: `Map`<br/>
+> Returns: `0f`
+* Determines how strongly the condition affects the sky’s visual appearance while transitioning from one SkyTarget to the next.
 
 **Example:**
 ```cs
@@ -633,7 +646,7 @@ public override float SkyTargetLerpFactor(Map map)
 ```cs
 public virtual float TemperatureOffset()
 ```
-* Returns: `0f`
+> Returns: `0f`
 * Returns the temperature change caused by the game condition for all maps.
 
 **Example:**
