@@ -232,6 +232,7 @@ public virtual bool AllowEnjoyableOutsideNow(Map map)
 * Returns: `true`
 * Determines whether pawns consider it safe or enjoyable to be outdoors.
 
+**Example:**
 ```cs
 /// <summary>
 /// Don't allow enjoyable outside activities when it's raining.
